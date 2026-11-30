@@ -23,6 +23,17 @@
   const MAX_WAIT = 8000;    // filet de sécurité : le contenu s'affiche quoi qu'il arrive
   const MAX_SETTLE = 6000;  // fin de l'étape en cours : jamais plus longue que ça
   const STEPS = ['Chargement des ressources', 'Chargement des charges', 'Chargement des dépenses', 'Calcul des économies', 'Préparation de la synthèse'];
+  const SWITCH_KEY = 'gestion-budget-switch'; // posé par nav.js juste avant de recharger
+
+  /* Changement de budget (nav.js) : l'animation s'affiche tout de suite, même
+     si la page est prête vite, pour marquer la transition. La suite (fin de
+     l'étape en cours, puis arrivée du contenu) suit la même règle. */
+  let switching = false;
+  try {
+    switching = sessionStorage.getItem(SWITCH_KEY) === '1';
+    sessionStorage.removeItem(SWITCH_KEY);
+  } catch { /* stockage indisponible */ }
+  if (switching) STEPS.unshift('Changement de budget');
 
   const timers = [];
   let loader = null;
@@ -32,7 +43,7 @@
   root.classList.add('is-pending');
 
   const show = () => {
-    if (finished) return;
+    if (finished || loader) return;
     if (!document.body) { timers.push(setTimeout(show, 50)); return; }
     loader = document.createElement('div');
     loader.className = 'page-loader';
@@ -62,8 +73,11 @@
 
   const done = () => {
     if (finished) return;
-    finished = true;
     timers.forEach(clearTimeout);
+    // Changement de budget prêt avant que l'animation n'ait pu s'afficher
+    // (<body> pas encore là) : on l'affiche maintenant, le temps d'une étape.
+    if (switching) show();
+    finished = true;
     // Animation à l'écran : elle finit son étape suivante avant de laisser
     // place au contenu (filet : MAX_SETTLE). Sinon, le contenu arrive aussitôt.
     if (!story) { reveal(); return; }
@@ -73,7 +87,7 @@
     setTimeout(once, MAX_SETTLE);
   };
 
-  timers.push(setTimeout(show, SHOW_DELAY));
+  timers.push(setTimeout(show, switching ? 0 : SHOW_DELAY));
   setTimeout(done, MAX_WAIT);
   if (document.readyState === 'complete') done();
   else window.addEventListener('load', done, { once: true });

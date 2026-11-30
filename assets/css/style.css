@@ -191,11 +191,31 @@ main.wrap { flex: 1 0 auto; }
   appearance: none; -webkit-appearance: none;
   height: 34px; min-width: 0; max-width: 160px; padding: 0 30px 0 12px;
   font-size: 15px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; cursor: pointer;
-  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cg fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.6 6A4.5 4.5 0 0 1 10.8 4'/%3E%3Cpath d='M11.2 1.6 10.8 4 8.4 3.7'/%3E%3Cpath d='M11.4 8A4.5 4.5 0 0 1 3.2 10'/%3E%3Cpath d='M2.8 12.4 3.2 10 5.6 10.3'/%3E%3C/g%3E%3C/svg%3E") no-repeat right 10px center;
 }
 .wallet__new { flex: none; height: 34px; text-decoration: none; }
 
-/* Le conteneur ne fait que grouper le menu et l'icône Paramètres, sans
+/* Changement de budget sur écran tactile (nav.js) : à la place de la liste
+   native du système, le bouton ouvre une pop-up « Changer de budget » (écran
+   assombri) qui liste les autres budgets. Bureau (survol) : <select> natif. */
+.wallet__btn { display: none; overflow: hidden; text-align: left; color: var(--ink); border: 1px solid var(--border); border-radius: 10px; }
+@media (hover: none) {
+  .wallet__row > select.wallet__select { display: none; }
+  .wallet__btn { display: block; }
+}
+.wallet-switch__current { margin: -12px 0 16px; font-size: 13px; color: var(--muted); text-align: center; overflow-wrap: anywhere; }
+.wallet-switch__list { display: flex; flex-direction: column; gap: 8px; max-height: 50vh; overflow-y: auto; margin-bottom: 20px; }
+.wallet-switch__opt {
+  display: block; width: 100%; padding: 12px 14px; text-align: left;
+  font: inherit; font-size: 15px; font-weight: 600; color: var(--ink);
+  background: var(--page); border: 1px solid var(--border); border-radius: 12px; cursor: pointer;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.wallet-switch__opt:hover, .wallet-switch__opt:active { background: var(--wash); border-color: var(--accent); color: var(--accent); }
+.wallet-switch__empty { margin: 0; font-size: 14px; color: var(--muted); text-align: center; }
+.wallet-switch .modal__actions { flex-wrap: wrap; }
+
+/* Le conteneur ne fait que grouper le menu et l'icône Guide, sans
    exister dans la mise en page : ses enfants sont placés directement par .topbar__in. */
 .site-menu { display: contents; }
 
@@ -237,7 +257,7 @@ main.wrap { flex: 1 0 auto; }
 
 /* Icônes seules, sans fond ni bordure de bouton, visibles uniquement sur
    mobile (voir media query) : icône du projet (à gauche, vers la Synthèse)
-   et Paramètres (à droite, à la place de son onglet). Sur
+   et Guide (à droite, à la place de son onglet). Sur
    bureau, ces pages restent des onglets du menu. */
 .icon-link, .home-link {
   display: inline-flex; flex: none; align-items: center; justify-content: center;
@@ -1841,7 +1861,7 @@ button.choice { display: flex; flex-direction: column; align-items: flex-start; 
   .nav { flex: 1 0 auto; flex-direction: column; gap: 2px; }
   .nav a { padding: 8px 12px; }
   /* Paramètres, puis Guide et À propos (qui le suivent dans le HTML), sont
-     poussés en bas du menu. En mobile, Paramètres passe en icône. */
+     poussés en bas du menu. En mobile, Guide passe en icône. */
   .nav a[href$="parametres.html"] { margin-top: auto; }
   .nav a[aria-current="page"] { background: var(--wash); color: var(--accent); font-weight: 650; }
   .nav-icon { display: inline-flex; }
@@ -1943,7 +1963,7 @@ button.choice { display: flex; flex-direction: column; align-items: flex-start; 
   .example-card .lead { max-width: none; }
   /* Le bouton hamburger disparaît : le menu reste affiché en permanence, pas
      besoin de le déplier. Première ligne : icône du projet à gauche, sélecteur de
-     budget au centre, icône Paramètres à droite ; seconde ligne : les onglets. */
+     budget au centre, icône Guide à droite ; seconde ligne : les onglets. */
   .topbar__in {
     display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "home wallet actions" "nav nav nav";
     gap: 0 10px; height: auto; padding-top: 4px; padding-bottom: 2px;
@@ -1953,7 +1973,7 @@ button.choice { display: flex; flex-direction: column; align-items: flex-start; 
   .brand { grid-area: wallet; margin-right: 0; justify-self: center; align-self: center; }
   /* Sélecteur de budget au centre, à la place du titre (masqué à l'écran) :
      libellé « Budget », liste, puis « + » seul (« Nouveau » reste lu par
-     les lecteurs d'écran via aria-label). Les icônes du projet et Paramètres
+     les lecteurs d'écran via aria-label). Les icônes du projet et Guide
      ont la même largeur (36px) : le centre de la colonne est celui de l'écran. */
   .has-wallet .brand { position: absolute; }
   .wallet { grid-area: wallet; align-self: center; justify-self: center; max-width: 100%; gap: 8px; padding: 4px 0; }
@@ -1964,13 +1984,13 @@ button.choice { display: flex; flex-direction: column; align-items: flex-start; 
   }
   .wallet__new-text { display: none; }
   .wallet__new { width: 32px; height: 32px; padding: 0; font-size: 16px; }
-  /* Paramètres : icône en haut à droite (.top-actions) plutôt qu'onglet. */
-  .nav a[href$="parametres.html"] { display: none; }
+  /* Guide : icône en haut à droite (.top-actions) plutôt qu'onglet. */
+  .nav a[href$="guide.html"] { display: none; }
   /* Ordre des onglets mobiles (sans toucher au HTML, commun au bureau) :
      Synthèse tout à gauche, avant Ressources ; Annexe après Placement
-     (ordre du HTML), puis Guide et À propos en dernier. */
+     (ordre du HTML), puis Paramètres et À propos en dernier. */
   .nav a.nav-home { order: -1; }
-  .nav a[href$="guide.html"] { order: 2; }
+  .nav a[href$="parametres.html"] { order: 2; }
   .nav a[href$="apropos.html"] { order: 3; }
   /* display: contents fait passer .nav et .top-actions comme des enfants directs de
      .topbar__in, pour pouvoir les placer via grid-area. */

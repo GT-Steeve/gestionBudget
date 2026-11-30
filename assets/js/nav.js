@@ -9,6 +9,7 @@
   const ZOOM_KEY = 'gestion-epargne-taille';
   const OLD_ZOOM_KEY = 'gestion-epargne-zoom'; // ancien réglage à 2 tailles (normal 100 % / large 115 %)
   const ZOOMS = ['small', 'normal', 'large'];
+  const SWITCH_KEY = 'gestion-budget-switch'; // lu par loader.js : changement de budget en cours
 
   const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -230,12 +231,74 @@
     addText.textContent = 'Nouveau';
     add.append('+', addText);
     add.setAttribute('aria-label', 'Nouveau budget');
+    /* Écrans tactiles (mobile, tablette) : la liste native du système est
+       remplacée par un bouton qui ouvre une pop-up « Changer de budget »
+       (écran assombri) avec les autres budgets. Le CSS affiche le bouton ou
+       le <select> selon (hover: none). */
+    const pickBtn = document.createElement('button');
+    pickBtn.type = 'button';
+    pickBtn.className = 'wallet__select wallet__btn';
+    pickBtn.setAttribute('aria-haspopup', 'dialog');
+
     const row = document.createElement('div');
     row.className = 'wallet__row';
-    row.append(select, add);
+    row.append(select, pickBtn, add);
     wallet.append(label, row);
     brand.after(wallet);
     document.body.classList.add('has-wallet');
+
+    /* Changement de budget : la page se recharge sur les données du budget
+       choisi. Le drapeau SWITCH_KEY demande à loader.js d'afficher tout de
+       suite l'animation des pièces (sans attendre SHOW_DELAY) ; elle suit
+       ensuite la même règle qu'un chargement normal. */
+    const choose = (id) => {
+      if (id === Budgets.activeId()) return;
+      if (!Budgets.setActive(id)) { refresh(); return; }
+      try { sessionStorage.setItem(SWITCH_KEY, '1'); } catch { /* stockage indisponible */ }
+      location.reload();
+    };
+
+    const openSwitch = () => {
+      const el = (tag, className, text) => {
+        const node = document.createElement(tag);
+        node.className = className;
+        if (text) node.textContent = text;
+        return node;
+      };
+      const overlay = el('div', 'modal-overlay');
+      const modal = el('div', 'modal modal--narrow wallet-switch');
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-labelledby', 'walletSwitchTitle');
+      const title = el('p', 'modal__title modal__title--center', 'Changer de budget');
+      title.id = 'walletSwitchTitle';
+      const current = el('p', 'wallet-switch__current', `Budget actuel : ${Budgets.active().nom}`);
+      const others = Budgets.list().filter((p) => p.id !== Budgets.activeId());
+      const list = el('div', 'wallet-switch__list');
+      others.forEach((p) => {
+        const opt = el('button', 'wallet-switch__opt', p.nom);
+        opt.type = 'button';
+        opt.addEventListener('click', () => { close(); choose(p.id); });
+        list.append(opt);
+      });
+      if (!others.length) list.append(el('p', 'wallet-switch__empty', 'Aucun autre budget pour le moment.'));
+      const actions = el('div', 'modal__actions modal__actions--center');
+      const cancel = el('button', 'btn btn--ghost', 'Annuler');
+      cancel.type = 'button';
+      const create = el('a', 'btn', '+ Nouveau budget');
+      create.href = budgetUrl;
+      actions.append(cancel, create);
+      modal.append(title, current, list, actions);
+      overlay.append(modal);
+      document.body.append(overlay);
+      // Pop-up créée pour l'occasion : retirée de la page une fois fermée.
+      const close = UI.openModal(overlay, { focus: list.querySelector('button') || cancel, onClose: () => overlay.remove() });
+      cancel.addEventListener('click', close);
+      // Déjà sur Paramètres, le lien ne change que l'ancre (#nouveau) : sans
+      // rechargement, la pop-up resterait ouverte par-dessus le formulaire.
+      create.addEventListener('click', close);
+    };
+    pickBtn.addEventListener('click', openSwitch);
 
     const refresh = () => {
       const activeId = Budgets.activeId();
@@ -247,11 +310,11 @@
         return opt;
       }));
       select.title = Budgets.active().nom;
+      pickBtn.textContent = Budgets.active().nom;
+      pickBtn.title = Budgets.active().nom;
+      pickBtn.setAttribute('aria-label', `Budget : ${Budgets.active().nom}. Changer de budget`);
     };
-    select.addEventListener('change', () => {
-      if (!Budgets.setActive(select.value)) { refresh(); return; }
-      location.reload();
-    });
+    select.addEventListener('change', () => choose(select.value));
     refresh();
     window.Wallet = { refresh };
   }
