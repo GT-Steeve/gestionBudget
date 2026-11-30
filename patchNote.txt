@@ -82,6 +82,7 @@ v1.26.1 = swap revenu par ressource
 v1.26.2 = polish UI mobile synthèse + accueil
 v1.26.3 = review code sur modification nommination de fichier
 v1.27.0 = rework placement.html
+v1.27.1 = polish UI menu + swap budget part1
 
 ** Next idea **
 réfléchir un don soutien où placement pub
