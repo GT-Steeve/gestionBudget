@@ -1135,7 +1135,14 @@ input.cell.num { text-align: right; max-width: 130px; margin-left: auto; display
 .guide-steps { font-size: 15px; line-height: 1.6; color: var(--ink-2); max-width: 70ch; margin: 10px auto 0; padding-left: 22px; }
 .guide-steps li { margin-top: 8px; padding-left: 4px; }
 .guide-steps strong { color: var(--ink); }
-.guide-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 70ch; margin: 14px auto 0; }
+/* Les deux choix restent visibles en bas de l'écran (sticky) tant qu'on n'a
+   pas atteint leur place, en fin de carte ; là, ils reprennent leur place.
+   Fond plein pour masquer le texte qui défile dessous. */
+.guide-choices {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 70ch; margin: 14px auto 0;
+  position: sticky; bottom: 0; z-index: 2;
+  padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--surface);
+}
 .guide-choice {
   display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
   padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--wash);
@@ -1918,8 +1925,13 @@ button.choice { display: flex; flex-direction: column; align-items: flex-start; 
 @media (max-width: 640px) {
   .budget-create, .budget-import { display: none; }
   .budget-add-mobile { display: block; }
-  /* Guide : les deux choix l'un sous l'autre, boutons de l'étape pleine largeur. */
-  .guide-choices { grid-template-columns: minmax(0, 1fr); }
+  /* Guide : les deux choix restent côte à côte (bloc collé en bas de l'écran,
+     il doit rester bas), en cartes compactes ; boutons de l'étape pleine largeur. */
+  .guide-choices { gap: 8px; }
+  .guide-choice { padding: 10px; gap: 6px; }
+  .guide-choice__title { font-size: 15px; }
+  .guide-choice__text { font-size: 13px; line-height: 1.4; }
+  .guide-choice .btn { width: 100%; }
   .guide-step__actions .btn { width: 100%; }
   /* Sauvegarder : les deux choix de l'étape 1 l'un sous l'autre. */
   .choices.save-choices { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); }
