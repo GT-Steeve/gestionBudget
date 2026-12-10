@@ -18,6 +18,11 @@
   const BASE_KEY = 'gestion-epargne-v1';
   const REGISTRY_KEY = 'gestion-epargne-profils';
   const MAIN_ID = 'principal';
+  // Nom du budget de départ. Les anciens noms par défaut (« Mon budget »,
+  // « Personnel »), restés tels quels sur le budget principal, sont remplacés
+  // par celui-ci.
+  const DEFAULT_NAME = 'Découverte';
+  const OLD_DEFAULT_NAMES = ['Mon budget', 'Personnel'];
   const MAX_NAME = 40;
   // Marque des données exportées (fichier .gbudget de la page Sauvegarder, ou
   // .docx / PDF « Rapport + données » des anciennes versions) : seul un
@@ -77,12 +82,12 @@
     const budgets = (saved && Array.isArray(saved.profils) ? saved.profils : [])
       .filter((p) => p && typeof p.id === 'string' && /^[\w-]{1,20}$/.test(p.id))
       .map((p) => ({
-        id: p.id, nom: cleanName(p.nom), exemple: p.exemple === true,
+        id: p.id, nom: p.id === MAIN_ID && OLD_DEFAULT_NAMES.includes(cleanName(p.nom)) ? DEFAULT_NAME : cleanName(p.nom), exemple: p.exemple === true,
         ...(p.masque === true ? { masque: true } : {}),
         ...(p.preRempli === true ? { preRempli: true } : {}),
         ...(GUIDE_STEPS.includes(p.guide) ? { guide: p.guide } : {})
       }));
-    if (!budgets.length) budgets.push({ id: MAIN_ID, nom: 'Mon budget', exemple: false });
+    if (!budgets.length) budgets.push({ id: MAIN_ID, nom: DEFAULT_NAME, exemple: false });
     const active = budgets.some((p) => p.id === saved?.active) ? saved.active : budgets[0].id;
     // Budget à retrouver en fermant l'exemple.
     const retour = budgets.some((p) => p.id === saved?.retour && !p.exemple) ? saved.retour : null;
@@ -213,7 +218,7 @@
       if (!exemple) return false;
       reg.budgets = reg.budgets.filter((p) => !p.exemple);
       // L'exemple ne doit jamais être le seul budget restant.
-      if (!reg.budgets.length) reg.budgets.push({ id: MAIN_ID, nom: 'Mon budget', exemple: false });
+      if (!reg.budgets.length) reg.budgets.push({ id: MAIN_ID, nom: DEFAULT_NAME, exemple: false });
       if (reg.active === exemple.id) reg.active = reg.retour || reg.budgets[0].id;
       reg.retour = null;
       writeRegistry(reg);

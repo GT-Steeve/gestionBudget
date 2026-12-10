@@ -26,7 +26,8 @@ let versionErrors = 0;
 let cspErrors = 0;
 // Directives indispensables : aucune connexion, aucun script ni fichier externe.
 const cspRequired = ["default-src 'none'", "connect-src 'none'", "script-src 'self'", "form-action 'none'"];
-const cspPattern = /<meta http-equiv="Content-Security-Policy" content="([^"]+)">/;
+// Espaces et retours à la ligne libres entre les attributs (HTML reformaté par l'éditeur).
+const cspPattern = /<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]+)"\s*\/?>/;
 const manifest = readManifest();
 
 for (const rel of htmlFiles) {

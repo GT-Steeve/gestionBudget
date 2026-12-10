@@ -21,8 +21,17 @@ describe('Budgets', () => {
   });
 
   it('starts with the main budget on the historical storage key', () => {
-    expect(Budgets.list()).toEqual([{ id: 'principal', nom: 'Mon budget', exemple: false }]);
+    expect(Budgets.list()).toEqual([{ id: 'principal', nom: 'Découverte', exemple: false }]);
     expect(Budgets.dataKey()).toBe('gestion-epargne-v1');
+  });
+
+  it('renames the main budget still called by a former default name to « Découverte », and only that one', () => {
+    for (const ancien of ['Mon budget', 'Personnel']) {
+      storage.setItem('gestion-epargne-profils', JSON.stringify({ active: 'principal', profils: [
+        { id: 'principal', nom: ancien }, { id: 'autre', nom: ancien }
+      ] }));
+      expect(Budgets.list().map((b) => b.nom)).toEqual(['Découverte', ancien]);
+    }
   });
 
   it('keeps each budget data under its own key', () => {
@@ -65,14 +74,14 @@ describe('Budgets', () => {
   it('imports an exported budget under a new key, keeping only known fields', () => {
     const data = { charges: [{ nom: 'Loyer', mensuel: 900 }], scenarios: [], yield: { capital: 0 }, intrus: '<script>' };
     const payload = Budgets.exportData(data);
-    expect(payload).toMatchObject({ app: 'gestion-budget', format: 1, nom: 'Mon budget' });
-    expect(Budgets.exportName(payload)).toBe('Mon budget');
+    expect(payload).toMatchObject({ app: 'gestion-budget', format: 1, nom: 'Découverte' });
+    expect(Budgets.exportName(payload)).toBe('Découverte');
     const p = Budgets.importBudget(payload, '  Copie  ');
     expect(p.nom).toBe('Copie');
     expect(JSON.parse(storage.getItem(Budgets.dataKey(p.id)))).toEqual({
       charges: [{ nom: 'Loyer', mensuel: 900 }], scenarios: [], yield: { capital: 0 }
     });
-    expect(Budgets.importBudget(payload).nom).toBe('Mon budget');
+    expect(Budgets.importBudget(payload).nom).toBe('Découverte');
   });
 
   it('saves the active budget to a .gbudget file that imports back', () => {
@@ -113,7 +122,7 @@ describe('Budgets', () => {
   });
 
   it('detects a name already taken, ignoring case and spaces', () => {
-    expect(Budgets.nameExists('  mon BUDGET ')).toBe(true);
+    expect(Budgets.nameExists('  découVERTE ')).toBe(true);
     expect(Budgets.nameExists('Marie')).toBe(false);
   });
 

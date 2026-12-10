@@ -272,10 +272,60 @@
       const modal = el('div', 'modal modal--narrow wallet-switch');
       modal.setAttribute('role', 'dialog');
       modal.setAttribute('aria-modal', 'true');
-      modal.setAttribute('aria-labelledby', 'walletSwitchTitle');
-      const title = el('p', 'modal__title modal__title--center', 'Changer de budget');
+      // Titre visible court (« Changer ») ; nom complet pour les lecteurs d'écran.
+      modal.setAttribute('aria-label', 'Changer de budget');
+      const title = el('p', 'modal__title modal__title--center', 'Changer');
       title.id = 'walletSwitchTitle';
-      const current = el('p', 'wallet-switch__current', `Budget actuel : ${Budgets.active().nom}`);
+      // Budget actuel, avec un crayon pour le renommer sur place (sauf l'exemple).
+      const current = el('div', 'wallet-switch__current');
+      const renderCurrent = () => {
+        const active = Budgets.active();
+        const label = el('span', 'wallet-switch__name', `Budget actuel : ${active.nom}`);
+        if (active.exemple) { current.replaceChildren(label); return; }
+        const pen = el('button', 'icon-btn wallet-switch__pen');
+        pen.type = 'button';
+        pen.title = 'Renommer';
+        pen.setAttribute('aria-label', `Renommer le budget ${active.nom}`);
+        pen.innerHTML = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2.5l2.5 2.5L5.5 13H3v-2.5L11 2.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+        pen.addEventListener('click', startRename);
+        current.replaceChildren(label, pen);
+      };
+      /** Champ prérempli : Entrée ou clic ailleurs valide, Échap annule ; nom
+          vide ou déjà pris par un autre budget refusé (message). */
+      const startRename = () => {
+        const active = Budgets.active();
+        const input = el('input', 'wallet-switch__input');
+        input.type = 'text';
+        input.maxLength = 40;
+        input.value = active.nom;
+        input.setAttribute('aria-label', 'Nom du budget');
+        const error = el('p', 'wallet-switch__error');
+        error.setAttribute('role', 'alert');
+        let done = false;
+        const finish = (save) => {
+          if (done) return;
+          const nom = input.value.trim();
+          if (save && nom && nom !== active.nom) {
+            const taken = Budgets.list().some((p) => p.id !== active.id && p.nom.toLocaleLowerCase('fr') === nom.toLocaleLowerCase('fr'));
+            if (taken) { error.textContent = 'Un autre budget porte déjà ce nom.'; input.focus(); return; }
+            Budgets.rename(active.id, nom);
+            refresh();
+          }
+          done = true;
+          renderCurrent();
+          current.querySelector('.wallet-switch__pen')?.focus();
+        };
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); finish(true); }
+          // Échap : annule la saisie sans fermer la pop-up.
+          if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(false); }
+        });
+        input.addEventListener('blur', () => finish(true));
+        current.replaceChildren(input, error);
+        input.focus();
+        input.select();
+      };
+      renderCurrent();
       const others = Budgets.list().filter((p) => p.id !== Budgets.activeId());
       const list = el('div', 'wallet-switch__list');
       others.forEach((p) => {
@@ -284,11 +334,12 @@
         opt.addEventListener('click', () => { close(); choose(p.id); });
         list.append(opt);
       });
-      if (!others.length) list.append(el('p', 'wallet-switch__empty', 'Aucun autre budget pour le moment.'));
+      if (!others.length) list.append(el('p', 'wallet-switch__empty', 'Aucun autre budget'));
       const actions = el('div', 'modal__actions modal__actions--center');
       const cancel = el('button', 'btn btn--ghost', 'Annuler');
       cancel.type = 'button';
-      const create = el('a', 'btn', '+ Nouveau budget');
+      const create = el('a', 'btn', '+ Nouveau');
+      create.setAttribute('aria-label', 'Nouveau budget');
       create.href = budgetUrl;
       actions.append(cancel, create);
       modal.append(title, current, list, actions);
