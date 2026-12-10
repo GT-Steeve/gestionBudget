@@ -5,7 +5,7 @@ cashback et arrondi automatique, économies potentielles, simulation de
 placement, exemples de produits financiers et synthèse visuelle,
 **le tout avec AUCUNE FUITE DE DONNÉE !!**
 
-**Version actuelle :** v1.27.2 (historique dans [`patchNote.txt`](patchNote.txt))
+**Version actuelle :** v1.27.3 (historique dans [`patchNote.txt`](patchNote.txt))
 
 **Démo en ligne :** https://gt-steeve.github.io/gestionBudget/
 
@@ -19,7 +19,13 @@ placement, exemples de produits financiers et synthèse visuelle,
 
 - **Revenus, charges & dépenses** — saisie par catégorie via une pop-up
   guidée (un champ par étape), totaux mensuels et annuels (× 12) calculés
-  automatiquement, édition et suppression en ligne. Les dépenses se suivent
+  automatiquement, édition et suppression en ligne. Ressources : Salaire,
+  Aide, Économie, Réserve et Autre ; **Économie** et **Réserve** sont des
+  ressources **ponctuelles** : comptées dans le mois, jamais dans les calculs
+  par an (« Ponctuel » dans la colonne Annuel), et affichées dans Suivi
+  seulement dans leur mois. Le **budget** = ressources − charges (par mois et
+  par an), et le **budget restant** de la page Dépenses en retire les
+  dépenses du mois. Les dépenses se suivent
   au mois, avec un historique des mois précédents : un mois à la fois, choisi
   avec des flèches comme dans Suivi (une flèche disparaît quand il n'y a plus
   de mois archivé de ce côté).
@@ -34,7 +40,7 @@ placement, exemples de produits financiers et synthèse visuelle,
   le cumul du jour (revenus − charges − dépenses) sur la ligne du numéro, le
   solde en fin de journée dessous, et une pastille par type présent (revenu,
   charge, dépense), regroupée avec son total quand il y en a plusieurs. La
-  check-list (Revenus, Charges, Dépenses, Solde) filtre seulement l'affichage :
+  check-list (Revenus, Charges, Dépenses, Restant) filtre seulement l'affichage :
   solde et cumul comptent toujours tous les évènements. Toucher un jour avec
   activité agrandit sa case en pop-up (effet de zoom) : évènements du jour,
   total (dès deux évènements) et solde en fin de journée.
@@ -102,7 +108,7 @@ placement, exemples de produits financiers et synthèse visuelle,
 - **Budgets** — plusieurs budgets indépendants sur le même appareil (le vôtre,
   celui d'un proche…) : chacun garde ses propres revenus, charges, dépenses et
   placements, sans rien mélanger. Chaque budget de la liste affiche ses
-  revenus, charges, dépenses du mois et son solde, avec un bouton œil pour
+  revenus, charges, dépenses du mois et son budget, avec un bouton œil pour
   masquer ses montants. Création d'un budget vide ou pré-rempli (point de
   départ choisi dans une pop-up), changement, renommage et suppression depuis
   la page Paramètres. **Import** d'un budget à partir du fichier `.gbudget` de la page
@@ -195,6 +201,7 @@ les releases (lint, tests, CI/CD) — voir « Contribuer » ci-dessous.
 - `assets/js/produits.js` — page Produits financiers : « Voir la fiche » ouvre la fiche du produit en pop-up
 - `assets/js/budgets.js` — budgets : liste, budget actif, données de chaque budget sous sa propre clé `localStorage`, fichier de sauvegarde `.gbudget`
 - `assets/js/coin-story.js` — animation CoinStory (source unique, deux versions : v2 par défaut, v1 avec pluie de pièces réservée à la page Placement), utilisée par l'écran de chargement et par la démo
+- `assets/js/start.js` — page de départ : en arrivant sur le site, l'accueil envoie sur la page Dépenses (une fois par session d'onglet), inclus dans le `<head>` de `index.html`
 - `assets/js/loader.js` — écran de chargement « pièces » (CoinStory version 2), inclus dans le `<head>` de chaque page juste après `coin-story.js`
 - `assets/js/nav.js` — menu, sélecteur de budget, thème et taille d'affichage, bouton « Fermer l'exemple », effacement des données
 - `assets/js/budget.js` / `assets/js/parametres.js` — page Paramètres : gestion des budgets, puis affichage (taille, thème)
