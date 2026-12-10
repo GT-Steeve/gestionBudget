@@ -1,3 +1,10 @@
+## [1.60.1](https://github.com/GT-Steeve/gestionBudget/compare/v1.60.0...v1.60.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **budget:** « Solde » devient « Budget », ressources ponctuelles, arrivée sur Dépenses ([8ad1abb](https://github.com/GT-Steeve/gestionBudget/commit/8ad1abbaea3f64702c11df64cfe6e63336be6016))
+
 # [1.60.0](https://github.com/GT-Steeve/gestionBudget/compare/v1.59.0...v1.60.0) (2026-12-01)
 
 
