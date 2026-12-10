@@ -5,7 +5,7 @@ cashback et arrondi automatique, économies potentielles, simulation de
 placement, exemples de produits financiers et synthèse visuelle,
 **le tout avec AUCUNE FUITE DE DONNÉE !!**
 
-**Version actuelle :** v1.27.3 (historique dans [`patchNote.txt`](patchNote.txt))
+**Version actuelle :** v1.27.4 (historique dans [`patchNote.txt`](patchNote.txt))
 
 **Démo en ligne :** https://gt-steeve.github.io/gestionBudget/
 
@@ -132,7 +132,10 @@ placement, exemples de produits financiers et synthèse visuelle,
 - **Sélecteur de budget** — en haut du menu (au centre de la barre sur
   mobile, en haut du menu latéral déplié sur tablette et bureau) : liste des
   budgets pour passer de l'un à l'autre, et bouton « + Nouveau » qui ouvre la
-  création d'un budget.
+  création d'un budget. Sur mobile, une pop-up « Changer » : le budget actuel
+  au centre, avec un bouton crayon pour le renommer sur place (Entrée valide,
+  Échap annule, nom déjà pris refusé), puis les autres budgets. Le premier
+  budget s'appelle « Découverte » par défaut.
 - **Paramètres** — gestion des budgets (voir ci-dessus), taille d'affichage petite (100 %), normale (115 %, par
   défaut) ou agrandie (130 %), comme le zoom du navigateur, et thème clair ou sombre (automatique selon le système
   tant qu'aucun choix n'est fait).

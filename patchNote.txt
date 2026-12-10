@@ -85,6 +85,7 @@ v1.27.0 = rework placement.html
 v1.27.1 = polish UI menu + swap budget part1
 v1.27.2 = polish UI menu + swap budget end + polish guide
 v1.27.3 = polish UX remplace texte solde par budget
+v1.27.4 = polish UI pop-up quick swap budget
 
 ** Next idea **
 réfléchir un don soutien où placement pub
