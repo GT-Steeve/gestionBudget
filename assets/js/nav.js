@@ -5,6 +5,9 @@
 'use strict';
 
 (() => {
+  // Arrivée sur le site notée pour la session de l'onglet : l'accueil ne
+  // renvoie plus vers Dépenses ensuite (start.js).
+  try { sessionStorage.setItem('gestion-budget-arrivee', '1'); } catch { /* stockage indisponible */ }
   const THEME_KEY = 'gestion-epargne-theme';
   const ZOOM_KEY = 'gestion-epargne-taille';
   const OLD_ZOOM_KEY = 'gestion-epargne-zoom'; // ancien réglage à 2 tailles (normal 100 % / large 115 %)

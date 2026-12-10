@@ -546,7 +546,9 @@
       // Le taux et le multiple accompagnent l'intitulé, pas le montant.
       const off = isCharge ? 'Non inclus' : 'Désactivé';
       const rows = [];
-      if (monthly) rows.push(['Annuel', eur2.format(montant * 12)]);
+      // Ressource ponctuelle (Économie, Réserve) : comptée dans le mois, jamais × 12.
+      const ponctuel = isRevenu && window.BudgetState.isPonctuel(draft ? { categorie: draft.categorie } : item);
+      if (monthly) rows.push(['Annuel', ponctuel ? 'Ponctuel (hors calcul annuel)' : eur2.format(montant * 12)]);
       // Les revenus n'ont ni cashback ni round up.
       if (isRevenu) return rows;
       rows.push(
@@ -582,7 +584,7 @@
       nomInput.value = draft.nom;
       const catBtn = h('button', {
         type: 'button', class: 'select-btn detail-field', 'aria-label': 'Catégorie',
-        onclick: () => pickCategory(cats, draft.categorie, (cat) => { draft.categorie = cat; catBtn.textContent = cat; catBtn.focus(); })
+        onclick: () => pickCategory(cats, draft.categorie, (cat) => { draft.categorie = cat; catBtn.textContent = cat; updateComputed(); catBtn.focus(); })
       }, draft.categorie);
       const montantInput = h('input', {
         type: 'number', class: 'detail-field detail-field--num', min: '0', step: '0.01', inputmode: 'decimal',

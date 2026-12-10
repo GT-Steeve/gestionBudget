@@ -26,7 +26,8 @@
   /* couleurs des catégories (identiques dans le camembert et les barres) */
   --cat-salaire: #1baf7a;
   --cat-aide: #008300;
-  --cat-budget: #0e7c86;
+  --cat-economie: #0e7c86;
+  --cat-reserve: #3d7fa8;
   --cat-loyer: #2a78d6;
   --cat-factures: #eb6834;
   --cat-courses: #eda100;
@@ -69,7 +70,8 @@
     --shadow: none;
     --cat-salaire: #199e70;
     --cat-aide: #2fae4a;
-    --cat-budget: #2bb5bf;
+    --cat-economie: #2bb5bf;
+    --cat-reserve: #6aa9d6;
     --cat-loyer: #3987e5;
     --cat-factures: #d95926;
     --cat-courses: #c98500;
@@ -111,7 +113,8 @@
   --shadow: none;
   --cat-salaire: #199e70;
   --cat-aide: #2fae4a;
-  --cat-budget: #2bb5bf;
+  --cat-economie: #2bb5bf;
+  --cat-reserve: #6aa9d6;
   --cat-loyer: #3987e5;
   --cat-factures: #d95926;
   --cat-courses: #c98500;
@@ -1617,6 +1620,9 @@ button.choice { display: flex; flex-direction: column; align-items: flex-start; 
   cursor: pointer;
 }
 .info-btn:hover { background: var(--wash); color: var(--ink); }
+/* Sans marge intérieure (celle du navigateur écrasait l'icône dans les petits boutons). */
+.info-btn { padding: 0; }
+.info-btn svg { flex: none; }
 .info-btn--sm { width: 18px; height: 18px; }
 /* Titre de section suivi d'un petit bouton (ex. + de Répartition par habitude). */
 .h3-row { display: flex; align-items: center; gap: 8px; }

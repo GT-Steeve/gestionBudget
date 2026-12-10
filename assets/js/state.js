@@ -14,7 +14,11 @@
   const CATEGORIES = ['Loyer', 'Factures', 'Courses', 'Transport', 'Abonnements', 'Activité', 'Plaisir', 'Assurance', 'Épargne', 'Placement', 'Prêt', 'Famille / Proche', 'Autre'];
   // Budget : une somme de départ (ex. économies pour les vacances), pour suivre
   // ses dépenses à partir d'un montant mis de côté plutôt que d'un revenu.
-  const REV_CATEGORIES = ['Salaire', 'Aide', 'Budget', 'Autre'];
+  const REV_CATEGORIES = ['Salaire', 'Aide', 'Économie', 'Réserve', 'Autre'];
+  /** Ressources ponctuelles : comptées dans le mois, jamais répétées sur l'année
+      (exclues des calculs « par an », × 12) ni d'un mois à l'autre dans Suivi. */
+  const REV_PONCTUELLES = ['Économie', 'Réserve'];
+  const isPonctuel = (r) => REV_PONCTUELLES.includes(r?.categorie);
   const DEP_CATEGORIES = ['Course', 'Alimentaire', 'Transport', 'Shopping', 'Divertissement', 'Sortie', 'Détente', 'Équipement', 'Entretien ménager', 'Cadeau', 'Famille / Proche', 'Santé', 'Amende', 'Imprévu', 'Restaurant', 'Épargne', 'Placement', 'Autre'];
   const DEFAULT_RATES = [2, 10]; // rendements annuels proposés par défaut, en % (modifiables)
   const MAX_RATE = 100;          // plafond des rendements saisis, en %
@@ -288,7 +292,8 @@
       })),
       revenus: records(saved.revenus).map((r) => ({
         id: String(r.id || uid()),
-        categorie: REV_CATEGORIES.includes(r.categorie) ? r.categorie : 'Salaire',
+        // « Budget » (ancienne catégorie) devient « Économie ».
+        categorie: r.categorie === 'Budget' ? 'Économie' : REV_CATEGORIES.includes(r.categorie) ? r.categorie : 'Salaire',
         nom: String(r.nom || 'Sans nom').slice(0, 60),
         mensuel: num(r.mensuel),
         ajout: validDate(r.ajout)
@@ -373,7 +378,7 @@
   }
 
   return {
-    CATEGORIES, REV_CATEGORIES, DEP_CATEGORIES, DEFAULT_RATES, MAX_RATE, ROUND_UP_OPTIONS,
+    CATEGORIES, REV_CATEGORIES, REV_PONCTUELLES, isPonctuel, DEP_CATEGORIES, DEFAULT_RATES, MAX_RATE, ROUND_UP_OPTIONS,
     uid, num, clamp, monthKey, readRate, emptyState, exampleState, load, productFields, archiveMonth, removeItem
   };
 });

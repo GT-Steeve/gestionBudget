@@ -20,7 +20,8 @@
     revenus: {
       'Salaire': 'Ex. Salaire net',
       'Aide': 'Ex. Aide au logement',
-      'Budget': 'Ex. Budget vacances',
+      'Économie': 'Ex. Économies du mois dernier',
+      'Réserve': 'Ex. Réserve de secours',
       'Autre': 'Ex. Pension alimentaire'
     },
     charges: {
@@ -77,7 +78,7 @@
   };
   const MONTHS = Calc.MONTHS;
   const { CATEGORIES, REV_CATEGORIES, DEP_CATEGORIES, ROUND_UP_OPTIONS,
-    uid, num, clamp, readRate } = BudgetState;
+    uid, num, clamp, readRate, isPonctuel } = BudgetState;
   const { $, h, s, MOBILE_QUERY, eur2, eur0, eurCompact, pct1, rateNf, fmtRate, capitalize, monthLabel,
     currentMonthName, openModal, confirmDialog: confirmDelete, bindInfoModal,
     openPicker, pickerOpt, pickCategory, bindAddWizard, bindResponsiveTrigger,
@@ -89,13 +90,14 @@
   const sortAlpha = (list) => [...list].sort((a, b) => a.localeCompare(b, 'fr'));
 
   /** Bouton de cellule affichant la catégorie d'une ligne ; ouvre pickCategory. */
-  function categoryCell(item, cats) {
+  function categoryCell(item, cats, onPicked) {
     const btn = h('button', {
       type: 'button', class: 'cell cell--pick', 'aria-label': `Catégorie : ${item.categorie}`,
       onclick: () => pickCategory(cats, item.categorie, (cat) => {
         item.categorie = cat;
         btn.textContent = cat;
         btn.setAttribute('aria-label', `Catégorie : ${cat}`);
+        onPicked?.();
         refresh();
       })
     }, item.categorie);
@@ -157,6 +159,13 @@
   const project = Calc.project;
   const totalMonthly = () => state.charges.reduce((sum, c) => sum + c.mensuel, 0);
   const totalRevenus = () => state.revenus.reduce((sum, r) => sum + r.mensuel, 0);
+  /** Ressources sur k mois : les ponctuelles (Économie, Réserve) ne comptent
+      que pour le mois, jamais multipliées (exclues de tout calcul « par an »). */
+  const revenusSur = (k) => (k === 1 ? totalRevenus()
+    : state.revenus.reduce((sum, r) => sum + (isPonctuel(r) ? 0 : r.mensuel), 0) * k);
+  const annualRevenus = () => revenusSur(MONTHS);
+  /** Montant annuel d'une ligne (tableaux, rapport) : « Ponctuel » pour une ressource ponctuelle. */
+  const annualOf = (l) => (isPonctuel(l) ? 'Ponctuel' : eur2.format(annual(l.mensuel)));
   const computeSavings = () => Calc.computeSavings(state.charges, state.scenarios);
 
   /* ==========================================================================
@@ -306,7 +315,7 @@
         continue;
       }
 
-      const annualCell = h('td', { class: 'num' }, eur2.format(annual(c.mensuel)));
+      const annualCell = h('td', { class: 'num' }, annualOf(c));
 
       const nameInput = h('input', {
         class: 'cell', type: 'text', maxlength: 60, value: c.nom, 'aria-label': 'Libellé',
@@ -317,14 +326,15 @@
         }
       });
 
-      const catCell = categoryCell(c, cfg.cats);
+      // Passage en / hors ressource ponctuelle : la colonne Annuel suit.
+      const catCell = categoryCell(c, cfg.cats, () => { annualCell.textContent = annualOf(c); });
 
       const amountInput = h('input', {
         class: 'cell num', type: 'number', min: 0, step: '0.01', inputmode: 'decimal',
         value: c.mensuel.toFixed(2), 'aria-label': `Montant mensuel de ${c.nom}`,
         oninput: (e) => {
           c.mensuel = num(e.target.value);
-          annualCell.textContent = eur2.format(annual(c.mensuel));
+          annualCell.textContent = annualOf(c);
           refresh();
         },
         onblur: (e) => { e.target.value = c.mensuel.toFixed(2); }
@@ -494,11 +504,11 @@
     const ch = totalMonthly();
     const solde = rev - ch;
     setAllText('.rev-tot-mensuel', eur2.format(rev));
-    setAllText('.rev-tot-annuel', eur2.format(annual(rev)));
+    setAllText('.rev-tot-annuel', eur2.format(annualRevenus()));
     $('#soldeRev').textContent = eur2.format(rev);
     $('#soldeCharges').textContent = eur2.format(ch);
     setSigned($('#soldeMois'), solde);
-    setSigned($('#soldeAn'), annual(solde));
+    setSigned($('#soldeAn'), annualRevenus() - annual(ch));
 
     const msg = $('#soldeMsg');
     msg.replaceChildren();
@@ -2239,7 +2249,7 @@
 
   /** Une couleur fixe par catégorie, la même dans le camembert et dans les barres. */
   const CAT_KEY = {
-    Salaire: 'salaire', Aide: 'aide', Budget: 'budget',
+    Salaire: 'salaire', Aide: 'aide', 'Économie': 'economie', 'Réserve': 'reserve',
     Loyer: 'loyer', Factures: 'factures', Courses: 'courses',
     Transport: 'transport', Abonnements: 'abonnements', 'Activité': 'activite', Plaisir: 'plaisir', Autre: 'autre',
     Assurance: 'assurance', 'Épargne': 'epargne', Placement: 'placement', 'Prêt': 'pret', 'Famille / Proche': 'famille'
@@ -2253,7 +2263,7 @@
 
   function buildSynModel() {
     const k = factor();
-    const rev = totalRevenus() * k;
+    const rev = revenusSur(k);
     const ch = totalMonthly() * k;
     const solde = rev - ch;
 
@@ -2265,17 +2275,19 @@
       }))
       .filter((x) => x.value > 0);
     const slices = [...byCat];
-    if (solde > 0.004) slices.push({ key: 'reste', label: 'Restant ou solde', value: solde });
+    if (solde > 0.004) slices.push({ key: 'reste', label: 'Budget', value: solde });
     const total = slices.reduce((a, x) => a + x.value, 0);
     const useRev = rev >= ch && rev > 0;
 
     // Barres : une barre par ligne, revenus puis charges, de la plus grande à la plus petite.
+    // Ressource ponctuelle : sa barre seulement sur la vue « par mois ».
     const toItem = (type) => (l) => ({
-      type, key: CAT_KEY[l.categorie], cat: l.categorie, label: l.nom, monthly: l.mensuel, value: l.mensuel * k
+      type, key: CAT_KEY[l.categorie], cat: l.categorie, label: l.nom, monthly: l.mensuel,
+      value: isPonctuel(l) ? (k === 1 ? l.mensuel : 0) : l.mensuel * k
     });
     const bySize = (a, b) => b.value - a.value;
     const items = [
-      ...state.revenus.map(toItem('revenus')).sort(bySize),
+      ...state.revenus.map(toItem('revenus')).filter((it) => it.value > 0).sort(bySize),
       ...state.charges.map(toItem('charges')).sort(bySize)
     ];
 
@@ -2321,9 +2333,9 @@
     $('#bilan').replaceChildren(
       row('Ressources', eur2.format(m.rev), m.unit),
       row('Charges', eur2.format(m.ch), m.unit),
-      row('Solde (ressources − charges)', signedNode(m.solde), m.unit),
-      row('Taux d\'épargne', m.rev > 0 ? h('span', { class: m.solde > 0.004 ? 'good' : m.solde < -0.004 ? 'bad' : '' }, pct1.format(m.solde / m.rev)) : '–', 'solde ÷ ressources'),
-      row('Économie possible', eur2.format(eco), eco > 0 ? `solde après économies : ${eur2.format(m.solde + eco)}` : 'aucune comparaison (partie 3)'),
+      row('Budget (ressources − charges)', signedNode(m.solde), m.unit),
+      row('Taux d\'épargne', m.rev > 0 ? h('span', { class: m.solde > 0.004 ? 'good' : m.solde < -0.004 ? 'bad' : '' }, pct1.format(m.solde / m.rev)) : '–', 'budget ÷ ressources'),
+      row('Économie possible', eur2.format(eco), eco > 0 ? `budget après économies : ${eur2.format(m.solde + eco)}` : 'aucune comparaison (partie 3)'),
       row(`Capital dans ${years} an${years > 1 ? 's' : ''}`, `${eur0.format(high.pts[years].balance)} à ${rHigh}`,
         `${eur0.format(low.pts[years].balance)} à ${rLow} · ${eur0.format(state.yield.versement)} épargnés par mois`)
     );
@@ -2631,9 +2643,9 @@
     const m = totalMonthly();
     const rev = totalRevenus();
     $('#kpiRevenus').textContent = eur2.format(rev);
-    $('#kpiRevenusSub').textContent = `${eur2.format(annual(rev))} par an`;
+    $('#kpiRevenusSub').textContent = `${eur2.format(annualRevenus())} par an`;
     setSigned($('#kpiSolde'), rev - m);
-    $('#kpiSoldeSub').textContent = `${eur2.format(annual(rev - m))} par an`;
+    $('#kpiSoldeSub').textContent = `${eur2.format(annualRevenus() - annual(m))} par an`;
     $('#kpiMensuel').textContent = eur2.format(m);
     $('#kpiNbLignes').textContent = `${state.charges.length} poste${state.charges.length > 1 ? 's' : ''}`;
     $('#kpiAnnuel').textContent = eur2.format(annual(m));

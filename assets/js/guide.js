@@ -17,7 +17,7 @@
     { key: 'revenus', page: 'revenus.html', title: 'Vos ressources', btn: 'btnOpenRevenuWizard', action: 'Ajouter une ressource',
       text: ['Ajoutez votre budget initial ou vos ressources mensuelles : salaire, aides, pension…', 'Passez à l\'étape suivante une fois terminé.'] },
     { key: 'charges', page: 'charges.html', title: 'Vos charges', btn: 'btnOpenChargeWizard', action: 'Ajouter une charge',
-      text: 'Ajoutez vos charges fixes : loyer, factures, abonnements, assurances… Ressources moins charges donnent votre solde du mois.' },
+      text: 'Ajoutez vos charges fixes : loyer, factures, abonnements, assurances… Ressources moins charges donnent votre budget du mois.' },
     { key: 'depenses', page: 'depenses.html', title: 'Vos dépenses', btn: 'btnOpenDepenseWizard', action: 'Nouvelle dépense',
       text: 'Au fil du mois, notez vos dépenses du quotidien : courses, sorties, imprévus… Chaque mois est ensuite archivé dans l\'historique.' },
     { key: 'economie', page: 'economie.html', title: 'Vos économies', btn: 'btnOpenScenarioWizard', action: 'Ajouter une comparaison',

@@ -106,6 +106,24 @@ describe('BudgetState.load', () => {
   });
 });
 
+describe('BudgetState · ressources ponctuelles', () => {
+  it('turns the former « Budget » category into « Économie » and keeps « Réserve »', () => {
+    const { revenus } = BudgetState.load(saved({ revenus: [
+      { id: 'a', categorie: 'Budget', nom: 'Vacances', mensuel: 300 },
+      { id: 'b', categorie: 'Réserve', nom: 'Secours', mensuel: 500 },
+      { id: 'c', categorie: 'Inconnue', nom: 'X', mensuel: 10 }
+    ] }), NOW);
+    expect(revenus.map((r) => r.categorie)).toEqual(['Économie', 'Réserve', 'Salaire']);
+  });
+
+  it('flags only Économie and Réserve as one-off income', () => {
+    expect(BudgetState.REV_CATEGORIES).toEqual(['Salaire', 'Aide', 'Économie', 'Réserve', 'Autre']);
+    expect(['Salaire', 'Aide', 'Économie', 'Réserve', 'Autre'].map((categorie) => BudgetState.isPonctuel({ categorie })))
+      .toEqual([false, false, true, true, false]);
+    expect(BudgetState.isPonctuel(null)).toBe(false);
+  });
+});
+
 describe('BudgetState.archiveMonth', () => {
   const base = () => BudgetState.load(saved({
     depenses: [{ nom: 'Pain', montant: 2 }, { nom: 'Café', montant: 3.5 }],

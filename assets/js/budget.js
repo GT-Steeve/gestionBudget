@@ -102,7 +102,7 @@
       stat('revenus', 'Ressources', eur.format(s.revenus)),
       stat('charges', 'Charges', eur.format(s.charges)),
       stat('depenses', 'Dépenses', eur.format(s.depenses)),
-      stat('solde', 'Solde', eur.format(s.solde), tone));
+      stat('solde', 'Budget', eur.format(s.solde), tone));
   }
 
   function render() {

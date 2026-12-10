@@ -12,7 +12,7 @@
 (() => {
   const { $, h, s, MOBILE_QUERY, eur2, eur0, eurCompact, pct1, fmtRate, capitalize, monthLabel,
     currentMonthWithPreposition, openModal, closeModal, bindAddWizard, niceScale, arcPath, ringPath, openPicker, pickerOpt } = UI;
-  const { CATEGORIES, REV_CATEGORIES, DEP_CATEGORIES } = BudgetState;
+  const { CATEGORIES, REV_CATEGORIES, DEP_CATEGORIES, isPonctuel } = BudgetState;
 
   /** Tableau du rapport, ou une phrase si la liste est vide (extra.empty : autre phrase). */
   const reportTable = (head, rows, { empty, ...extra } = {}) => (rows.length
@@ -271,13 +271,13 @@
        `tiles` (tuiles affichées à la place des lignes). Couleurs fixes, celles
        du thème clair, pour rester lisibles sur papier. */
     const REPORT_CAT_COLORS = {
-      salaire: '#1baf7a', aide: '#008300', loyer: '#2a78d6', factures: '#eb6834', courses: '#eda100',
+      salaire: '#1baf7a', aide: '#008300', economie: '#0e7c86', reserve: '#3d7fa8', loyer: '#2a78d6', factures: '#eb6834', courses: '#eda100',
       transport: '#e87ba4', abonnements: '#4a3aa7', activite: '#9a6a3a', plaisir: '#7a9a0e', autre: '#e34948',
       assurance: '#0f8b8d', epargne: '#b04fb5', placement: '#1f3f75', pret: '#5b6b7a', famille: '#b0285f'
     };
     const REPORT_PALETTE = ['#2a78d6', '#eb6834', '#eda100', '#1baf7a', '#e87ba4', '#4a3aa7', '#9a6a3a',
       '#7a9a0e', '#e34948', '#0f8b8d', '#b04fb5', '#5b6b7a', '#b0285f', '#00838f', '#8d6e63'];
-    const RESTE_LABEL = 'Restant ou solde';
+    const RESTE_LABEL = 'Budget';
     /** Une couleur par libellé : celle de la catégorie quand elle existe, sinon une couleur libre de la palette. */
     const reportColors = (labels) => {
       const fixed = labels.map((l) => (l === RESTE_LABEL ? '#d6ccb6' : REPORT_CAT_COLORS[CAT_KEY[l]] || null));
@@ -311,9 +311,11 @@
       tiles: tiles.map(([label, value, sub, tone]) => ({ label, value, sub, tone }))
     });
     const toneOf = (v) => (v > 0.004 ? 'good' : v < -0.004 ? 'bad' : null);
+    // Ressource ponctuelle (Économie, Réserve) : « Ponctuel » et hors total annuel.
     const lineTable = (lines) => reportTable(['Catégorie', 'Libellé', 'Mensuel', 'Annuel'],
-      lines.map((l) => [l.categorie, l.nom, eur2.format(l.mensuel), eur2.format(annual(l.mensuel))]),
-      { textCols: 2, foot: ['Total', '', eur2.format(lines.reduce((sum, l) => sum + l.mensuel, 0)), eur2.format(annual(lines.reduce((sum, l) => sum + l.mensuel, 0)))] });
+      lines.map((l) => [l.categorie, l.nom, eur2.format(l.mensuel), isPonctuel(l) ? 'Ponctuel' : eur2.format(annual(l.mensuel))]),
+      { textCols: 2, foot: ['Total', '', eur2.format(lines.reduce((sum, l) => sum + l.mensuel, 0)),
+        eur2.format(annual(lines.reduce((sum, l) => sum + (isPonctuel(l) ? 0 : l.mensuel), 0)))] });
     const depenseTable = (items) => reportTable(['Date', 'Catégorie', 'Libellé', 'Montant'],
       [...items].sort((a, b) => String(a.ajout).localeCompare(String(b.ajout)))
         .map((d) => [fmtDay(d.ajout), d.categorie, d.nom, eur2.format(d.montant)]),
@@ -348,6 +350,8 @@
         const ch = totalMonthly();
         const solde = rev - ch;
         const eco = computeSavings().monthly;
+        // Par an : sans les ressources ponctuelles (Économie, Réserve), jamais × 12.
+        const revAn = annual(state.revenus.reduce((sum, r) => sum + (isPonctuel(r) ? 0 : r.mensuel), 0));
         const { years, results: [low, high] } = computeYield();
         // Même répartition que le camembert de la Synthèse : charges par catégorie + reste à épargner.
         const entries = CATEGORIES.map((cat) => ({
@@ -358,11 +362,11 @@
           title: 'Synthèse',
           blocks: [
             tilesBlock([
-              ['Ressources par mois', eur2.format(rev), `${eur2.format(annual(rev))} par an`],
+              ['Ressources par mois', eur2.format(rev), `${eur2.format(revAn)} par an`],
               ['Charges par mois', eur2.format(ch), `${eur2.format(annual(ch))} par an`],
-              ['Solde par mois (ressources − charges)', eur2.format(solde), `${eur2.format(annual(solde))} par an`, toneOf(solde)],
-              ['Taux d\'épargne', rev > 0 ? pct1.format(solde / rev) : '–', 'solde ÷ ressources', toneOf(solde)],
-              ['Économie possible', `${eur2.format(eco)} par mois`, eco > 0 ? `solde après économies : ${eur2.format(solde + eco)}` : null],
+              ['Budget par mois (ressources − charges)', eur2.format(solde), `${eur2.format(revAn - annual(ch))} par an`, toneOf(solde)],
+              ['Taux d\'épargne', rev > 0 ? pct1.format(solde / rev) : '–', 'budget ÷ ressources', toneOf(solde)],
+              ['Économie possible', `${eur2.format(eco)} par mois`, eco > 0 ? `budget après économies : ${eur2.format(solde + eco)}` : null],
               [`Capital dans ${years} an${years > 1 ? 's' : ''}`, `${eur0.format(high.pts[years].balance)} à ${fmtRate(high.rate)}`,
                 `${eur0.format(low.pts[years].balance)} à ${fmtRate(low.rate)}`]
             ]),

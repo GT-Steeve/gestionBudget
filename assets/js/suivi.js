@@ -83,6 +83,9 @@
         const added = parseDate(x.ajout);
         // Avant son mois d'ajout, la ligne n'existait pas encore.
         if (added && new Date(added.getFullYear(), added.getMonth(), 1) > monthStart) return;
+        // Ressource ponctuelle (Économie, Réserve) : seulement dans son mois d'ajout.
+        if (type === 'revenu' && BudgetState.isPonctuel(x) && added
+          && (added.getFullYear() !== y || added.getMonth() !== m)) return;
         push(Math.min(added ? added.getDate() : 1, last), { type, nom: x.nom, categorie: x.categorie, montant: x.mensuel, item: x });
       });
     };

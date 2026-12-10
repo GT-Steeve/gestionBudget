@@ -27,9 +27,9 @@
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/img/favicon.png">
   <link rel="apple-touch-icon" href="../assets/img/favicon.png">
-  <link rel="stylesheet" href="../assets/css/style.css?v=1.01.307">
-  <script src="../assets/js/coin-story.js?v=1.01.307"></script>
-  <script src="../assets/js/loader.js?v=1.01.307"></script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=1.01.309">
+  <script src="../assets/js/coin-story.js?v=1.01.309"></script>
+  <script src="../assets/js/loader.js?v=1.01.309"></script>
 </head>
 <body data-app="true">
 
@@ -81,25 +81,25 @@
   <section class="kpis kpis--4" aria-label="Résumé" aria-live="polite">
     <article class="tile">
       <div class="tile__body">
-        <p class="tile__label">Ressources par mois</p>
+        <p class="tile__label">Ressources / mois</p>
         <p class="tile__value" id="soldeRev">–</p>
       </div>
     </article>
     <article class="tile">
       <div class="tile__body">
-        <p class="tile__label">Charges par mois</p>
+        <p class="tile__label">Charges / mois</p>
         <p class="tile__value" id="soldeCharges">–</p>
       </div>
     </article>
     <article class="tile">
       <div class="tile__body">
         <p class="tile__label tile__label--with-info">
-          Solde par mois
-          <button type="button" id="soldeMoisInfoBtn" class="info-btn info-btn--sm" aria-label="En savoir plus sur le solde par mois" title="En savoir plus">
-            <svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true">
-              <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
-              <line x1="8" y1="7" x2="8" y2="11.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="8" cy="4.6" r="0.9" fill="currentColor"/>
+          Budget / mois
+          <button type="button" id="soldeMoisInfoBtn" class="info-btn info-btn--sm" aria-label="En savoir plus sur le budget par mois" title="En savoir plus">
+            <!-- « i » d'information : le cercle est la bordure du bouton. -->
+            <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="3.6" r="1.5" fill="currentColor"/>
+              <line x1="8" y1="7.2" x2="8" y2="13.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
             </svg>
           </button>
         </p>
@@ -108,7 +108,7 @@
     </article>
     <article class="tile">
       <div class="tile__body">
-        <p class="tile__label">Solde par an</p>
+        <p class="tile__label">Budget / an</p>
         <p class="tile__value" id="soldeAn">–</p>
       </div>
     </article>
@@ -255,8 +255,8 @@
 
 <div id="soldeInfoOverlay" class="modal-overlay" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="soldeInfoTitle">
-    <p id="soldeInfoTitle" class="modal__title">Solde par mois</p>
-    <p class="modal__text">Ce qu'il vous reste après vos charges.<br>Calcul : Solde = Ressources − Charges.</p>
+    <p id="soldeInfoTitle" class="modal__title">Budget par mois</p>
+    <p class="modal__text">Ce qu'il vous reste après vos charges, pour gérer vos dépenses.<br>Calcul : Budget = Ressources − Charges.<br>Les ressources ponctuelles (Économie, Réserve) comptent pour le mois, mais pas dans le calcul par an.</p>
     <div class="modal__actions">
       <button type="button" id="soldeInfoClose" class="btn btn--ghost">Fermer</button>
     </div>
@@ -301,12 +301,12 @@
   </div>
 </div>
 
-<script src="../assets/js/budgets.js?v=1.01.307"></script>
-<script src="../assets/js/ui.js?v=1.01.307"></script>
-<script src="../assets/js/nav.js?v=1.01.307"></script>
-<script src="../assets/js/calc.js?v=1.01.307"></script>
-<script src="../assets/js/state.js?v=1.01.307"></script>
-<script src="../assets/js/guide.js?v=1.01.307"></script>
-<script src="../assets/js/script.js?v=1.01.307"></script>
+<script src="../assets/js/budgets.js?v=1.01.309"></script>
+<script src="../assets/js/ui.js?v=1.01.309"></script>
+<script src="../assets/js/nav.js?v=1.01.309"></script>
+<script src="../assets/js/calc.js?v=1.01.309"></script>
+<script src="../assets/js/state.js?v=1.01.309"></script>
+<script src="../assets/js/guide.js?v=1.01.309"></script>
+<script src="../assets/js/script.js?v=1.01.309"></script>
 </body>
 </html>
