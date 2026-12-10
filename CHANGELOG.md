@@ -1,3 +1,10 @@
+## [1.60.2](https://github.com/GT-Steeve/gestionBudget/compare/v1.60.1...v1.60.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **budgets:** pop-up « Changer » et budget « Découverte » par défaut ([7d040d6](https://github.com/GT-Steeve/gestionBudget/commit/7d040d674ca834832259767722b3881694565bfb))
+
 ## [1.60.1](https://github.com/GT-Steeve/gestionBudget/compare/v1.60.0...v1.60.1) (2026-12-10)
 
 
