@@ -1,3 +1,10 @@
+## [1.60.4](https://github.com/GT-Steeve/gestionBudget/compare/v1.60.3...v1.60.4) (2026-12-11)
+
+
+### Bug Fixes
+
+* **pages:** pied de page, les données s'effacent avec l'historique du navigateur ([1883030](https://github.com/GT-Steeve/gestionBudget/commit/1883030c89059e3b6de3496d77740260e84de904))
+
 ## [1.60.3](https://github.com/GT-Steeve/gestionBudget/compare/v1.60.2...v1.60.3) (2026-12-11)
 
 
