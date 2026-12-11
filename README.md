@@ -5,9 +5,11 @@ cashback et arrondi automatique, économies potentielles, simulation de
 placement, exemples de produits financiers et synthèse visuelle,
 **le tout avec AUCUNE FUITE DE DONNÉE !!**
 
-**Version actuelle :** v1.27.5 (historique dans [`patchNote.txt`](patchNote.txt))
+**Version actuelle :** v1.27.8 (historique dans [`patchNote.txt`](patchNote.txt))
 
 **Démo en ligne :** https://gt-steeve.github.io/gestionBudget/
+
+**Dépôt GitHub :** https://github.com/GT-Steeve/gestionBudget
 
 > **Avertissement :** cet outil ne fournit qu'une **estimation**. Il ne tient
 > pas compte de nombreux paramètres réels (inflation, fiscalité, frais…) et
@@ -165,7 +167,8 @@ placement, exemples de produits financiers et synthèse visuelle,
   icône du projet à gauche (vers la Synthèse), sélecteur de budget au centre,
   Paramètres en icône à droite et onglets en dessous (Synthèse, Ressources…, puis Guide et À propos en dernier).
 - Toutes les données restent **dans le navigateur** (`localStorage`) —
-  aucun serveur, aucun compte.
+  aucun serveur, aucun compte. Effacer l'historique et les données de
+  navigation les efface aussi (rappel en pied de chaque page).
 - **Aucune connexion sortante** — chaque page déclare une
   Content-Security-Policy (`connect-src 'none'`, aucun script ni fichier
   externe) : même un script ajouté par erreur ne pourrait rien envoyer.
