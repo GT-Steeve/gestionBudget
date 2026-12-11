@@ -1,3 +1,10 @@
+## [1.60.3](https://github.com/GT-Steeve/gestionBudget/compare/v1.60.2...v1.60.3) (2026-12-11)
+
+
+### Bug Fixes
+
+* **budgets:** renommage en pop-up (Renommer, Retour / Valider), tuiles du guide translucides ([7c71087](https://github.com/GT-Steeve/gestionBudget/commit/7c7108765d0c901a73443c020af36db45d2a24e9))
+
 ## [1.60.2](https://github.com/GT-Steeve/gestionBudget/compare/v1.60.1...v1.60.2) (2026-12-10)
 
 
