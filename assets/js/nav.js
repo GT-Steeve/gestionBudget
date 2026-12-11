@@ -290,8 +290,11 @@
         pen.addEventListener('click', startRename);
         current.replaceChildren(label, pen);
       };
-      /** Champ prérempli : Entrée ou clic ailleurs valide, Échap annule ; nom
-          vide ou déjà pris par un autre budget refusé (message). */
+      /** Champ prérempli ; pendant la saisie, les boutons du bas deviennent
+          Retour / Valider (Échap / Entrée au clavier), puis reprennent leur
+          texte et leur rôle (Annuler ferme, + Nouveau crée un budget). Nom
+          vide : inchangé ; déjà pris par un autre budget : refusé (message). */
+      let renaming = null; // { finish } pendant la saisie du nom
       const startRename = () => {
         const active = Budgets.active();
         const input = el('input', 'wallet-switch__input');
@@ -312,6 +315,8 @@
             refresh();
           }
           done = true;
+          renaming = null;
+          setRenaming(false);
           renderCurrent();
           current.querySelector('.wallet-switch__pen')?.focus();
         };
@@ -320,8 +325,9 @@
           // Échap : annule la saisie sans fermer la pop-up.
           if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(false); }
         });
-        input.addEventListener('blur', () => finish(true));
         current.replaceChildren(input, error);
+        renaming = { finish };
+        setRenaming(true);
         input.focus();
         input.select();
       };
@@ -341,13 +347,34 @@
       const create = el('a', 'btn', '+ Nouveau');
       create.setAttribute('aria-label', 'Nouveau budget');
       create.href = budgetUrl;
-      actions.append(cancel, create);
+      // Valider : n'apparaît qu'en renommant, à la place de « + Nouveau ».
+      const validate = el('button', 'btn', 'Valider');
+      validate.type = 'button';
+      validate.style.display = 'none';
+      validate.addEventListener('click', () => renaming?.finish(true));
+      // display (et non hidden) : .btn impose son propre display.
+      // En renommant, « Annuler » devient « Retour » (même bouton : abandonne la saisie).
+      const setRenaming = (on) => {
+        create.style.display = on ? 'none' : '';
+        validate.style.display = on ? '' : 'none';
+        cancel.textContent = on ? 'Retour' : 'Annuler';
+        // Titre « Renommer » pendant la saisie (et nom complet pour les lecteurs d'écran).
+        title.textContent = on ? 'Renommer' : 'Changer';
+        modal.setAttribute('aria-label', on ? 'Renommer le budget' : 'Changer de budget');
+      };
+      actions.append(cancel, create, validate);
+      // Échap pendant la saisie (focus sur un bouton) : annule le renommage
+      // sans fermer la pop-up.
+      modal.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && renaming) { e.preventDefault(); e.stopPropagation(); renaming.finish(false); }
+      });
       modal.append(title, current, list, actions);
       overlay.append(modal);
       document.body.append(overlay);
       // Pop-up créée pour l'occasion : retirée de la page une fois fermée.
       const close = UI.openModal(overlay, { focus: list.querySelector('button') || cancel, onClose: () => overlay.remove() });
-      cancel.addEventListener('click', close);
+      // Annuler : abandonne le renommage en cours, sinon ferme la pop-up.
+      cancel.addEventListener('click', () => (renaming ? renaming.finish(false) : close()));
       // Déjà sur Paramètres, le lien ne change que l'ancre (#nouveau) : sans
       // rechargement, la pop-up resterait ouverte par-dessus le formulaire.
       create.addEventListener('click', close);

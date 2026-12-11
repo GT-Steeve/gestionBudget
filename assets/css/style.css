@@ -221,7 +221,7 @@ main.wrap { flex: 1 0 auto; }
 .wallet-switch .wallet-switch__pen:hover { background: var(--wash); border-color: var(--accent); color: var(--accent); }
 .wallet-switch__pen:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wallet-switch__input {
-  grid-column: 1 / -1; width: 100%; height: 38px; padding: 0 12px; font: inherit; font-size: 15px; color: var(--ink);
+  grid-column: 1 / -1; width: 100%; height: 38px; padding: 0 12px; font: inherit; font-size: 15px; color: var(--ink); text-align: center;
   background: var(--surface); border: 1px solid var(--accent); border-radius: 10px;
 }
 .wallet-switch__error { grid-column: 1 / -1; margin: 4px 0 0; font-size: 12px; color: var(--bad); }
@@ -1159,15 +1159,18 @@ input.cell.num { text-align: right; max-width: 130px; margin-left: auto; display
 .guide-steps strong { color: var(--ink); }
 /* Les deux choix restent visibles en bas de l'écran (sticky) tant qu'on n'a
    pas atteint leur place, en fin de carte ; là, ils reprennent leur place.
-   Fond plein pour masquer le texte qui défile dessous. */
+   Fond transparent, tuiles translucides (léger flou) : le texte qui défile
+   derrière reste visible, pour inviter à faire défiler la page. */
 .guide-choices {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 70ch; margin: 14px auto 0;
   position: sticky; bottom: 0; z-index: 2;
-  padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--surface);
+  padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px)); background: transparent;
 }
 .guide-choice {
   display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
-  padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--wash);
+  padding: 16px; border: 1px solid var(--border); border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
 }
 .guide-choice__title { font-size: 16px; font-weight: 650; color: var(--ink); }
 .guide-choice__text { flex: 1; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
