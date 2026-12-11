@@ -5,7 +5,7 @@ cashback et arrondi automatique, économies potentielles, simulation de
 placement, exemples de produits financiers et synthèse visuelle,
 **le tout avec AUCUNE FUITE DE DONNÉE !!**
 
-**Version actuelle :** v1.27.4 (historique dans [`patchNote.txt`](patchNote.txt))
+**Version actuelle :** v1.27.5 (historique dans [`patchNote.txt`](patchNote.txt))
 
 **Démo en ligne :** https://gt-steeve.github.io/gestionBudget/
 
@@ -119,7 +119,9 @@ placement, exemples de produits financiers et synthèse visuelle,
   la page où continuer et y confirme l'action dans une pop-up.
 - **Guide** — au premier lancement, ou à l'ouverture d'un budget créé vide,
   l'application démarre vide et ouvre la page Guide : présentation des étapes
-  (revenus, charges, dépenses, économies, placement), puis deux choix.
+  (revenus, charges, dépenses, économies, placement), puis deux choix, collés
+  en bas de l'écran dans des tuiles translucides qui laissent voir le texte
+  à faire défiler derrière.
   **Simuler un budget** y charge un budget fictif, à modifier pour
   apprendre sur le tas ; **Suivre le guide** accompagne pas à pas, avec en haut
   de chaque page l'étape en cours (Revenus → Charges → Dépenses → Économie →
@@ -133,8 +135,9 @@ placement, exemples de produits financiers et synthèse visuelle,
   mobile, en haut du menu latéral déplié sur tablette et bureau) : liste des
   budgets pour passer de l'un à l'autre, et bouton « + Nouveau » qui ouvre la
   création d'un budget. Sur mobile, une pop-up « Changer » : le budget actuel
-  au centre, avec un bouton crayon pour le renommer sur place (Entrée valide,
-  Échap annule, nom déjà pris refusé), puis les autres budgets. Le premier
+  au centre, avec un bouton crayon pour le renommer sur place : le titre
+  devient « Renommer » et les boutons « Retour » / « Valider » (Entrée
+  valide, Échap revient, nom déjà pris refusé) ; puis les autres budgets. Le premier
   budget s'appelle « Découverte » par défaut.
 - **Paramètres** — gestion des budgets (voir ci-dessus), taille d'affichage petite (100 %), normale (115 %, par
   défaut) ou agrandie (130 %), comme le zoom du navigateur, et thème clair ou sombre (automatique selon le système

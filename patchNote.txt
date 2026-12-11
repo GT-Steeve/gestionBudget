@@ -86,13 +86,13 @@ v1.27.1 = polish UI menu + swap budget part1
 v1.27.2 = polish UI menu + swap budget end + polish guide
 v1.27.3 = polish UX remplace texte solde par budget
 v1.27.4 = polish UI pop-up quick swap budget
+v1.27.5 = renommer le budget pop-up swap budget
 
 ** Next idea **
 réfléchir un don soutien où placement pub
 slogan : Tract tes finances / dépenses pour mieux gerer ton budget
 revoir visuel placement.html + produitFinance.html
 checker imprimer placement
-facilité le renommage du budget via l'icone en header
 
 ** A VERIFIER **
 Blocage des connexions : une règle de sécurité (Content-Security-Policy) dans chaque page qui interdit au navigateur toute connexion sortante. Même un futur bug ou un script ajouté par erreur ne pourrait rien envoyer. Le principe passerait d'une promesse à une garantie technique.
