@@ -16,11 +16,18 @@
 
   /* ---------- Formats d'affichage ---------- */
 
-  const eur2 = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
-  const eur0 = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
-  const eurCompact = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', notation: 'compact', maximumFractionDigits: 1 });
-  const pct1 = new Intl.NumberFormat('fr-FR', { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  const rateNf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 });
+  /** fr-FR sépare les milliers par une espace fine (U+202F), large de 2 px à
+      14 px : « 1 200,00 € » se lisait « 1200,00 € ». On la remplace par une
+      espace insécable normale, pour que tous les montants se lisent pareil. */
+  const nbsp = (nf) => ({
+    format: (v) => nf.format(v).replace(/\u202f/g, '\u00a0'),
+    formatToParts: (v) => nf.formatToParts(v).map((p) => ({ ...p, value: p.value.replace(/\u202f/g, '\u00a0') })),
+  });
+  const eur2 = nbsp(new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }));
+  const eur0 = nbsp(new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }));
+  const eurCompact = nbsp(new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', notation: 'compact', maximumFractionDigits: 1 }));
+  const pct1 = nbsp(new Intl.NumberFormat('fr-FR', { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+  const rateNf = nbsp(new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 }));
   /** Taux annuel affiché, ex. « 2 % » ou « 7,5 % » (espace insécable). */
   const fmtRate = (r) => `${rateNf.format(r)} %`;
   const capitalize = (str) => str.charAt(0).toUpperCase() + str.slice(1);

@@ -2333,7 +2333,7 @@
     $('#bilan').replaceChildren(
       row('Ressources', eur2.format(m.rev), m.unit),
       row('Charges', eur2.format(m.ch), m.unit),
-      row('Budget (ressources − charges)', signedNode(m.solde), m.unit),
+      row([h('span', { class: 'coin-mark', 'aria-hidden': 'true' }), 'Budget (ressources − charges)'], signedNode(m.solde), m.unit),
       row('Taux d\'épargne', m.rev > 0 ? h('span', { class: m.solde > 0.004 ? 'good' : m.solde < -0.004 ? 'bad' : '' }, pct1.format(m.solde / m.rev)) : '–', 'budget ÷ ressources'),
       row('Économie possible', eur2.format(eco), eco > 0 ? `budget après économies : ${eur2.format(m.solde + eco)}` : 'aucune comparaison (partie 3)'),
       row(`Capital dans ${years} an${years > 1 ? 's' : ''}`, `${eur0.format(high.pts[years].balance)} à ${rHigh}`,
@@ -2578,7 +2578,7 @@
     });
 
     // Légendes de groupe sous les libellés
-    const captions = { revenus: 'RESSOURCES', charges: 'CHARGES' };
+    const captions = { revenus: 'Ressources', charges: 'Charges' };
     for (const [type, g] of Object.entries(groups)) {
       const mid = (g.start + g.end) / 2;
       svg.append(
@@ -2653,7 +2653,7 @@
     $('#kpiEco').textContent = eur2.format(eco.monthly);
     // Espace insécable sans comparaison : la tuile garde la hauteur de ses voisines.
     $('#kpiEcoSub').textContent = m > 0 && eco.monthly > 0
-      ? `${eur2.format(eco.annual)} /an`
+      ? `${eur2.format(eco.annual)} / an`
       : ' ';
   }
 
