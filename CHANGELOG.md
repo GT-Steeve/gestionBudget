@@ -1,3 +1,10 @@
+## [1.61.1](https://github.com/GT-Steeve/gestionBudget/compare/v1.61.0...v1.61.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* **ui:** libellés des tuiles, pop-ups d'information et liens de retour ([f7a9209](https://github.com/GT-Steeve/gestionBudget/commit/f7a9209095fe374d34288213233b8f3cd7e263ff))
+
 # [1.61.0](https://github.com/GT-Steeve/gestionBudget/compare/v1.60.4...v1.61.0) (2026-12-13)
 
 
