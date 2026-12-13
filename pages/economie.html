@@ -27,9 +27,9 @@
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/img/favicon.png">
   <link rel="apple-touch-icon" href="../assets/img/favicon.png">
-  <link rel="stylesheet" href="../assets/css/style.css?v=1.01.325">
-  <script src="../assets/js/coin-story.js?v=1.01.325"></script>
-  <script src="../assets/js/loader.js?v=1.01.325"></script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=1.01.333">
+  <script src="../assets/js/coin-story.js?v=1.01.333"></script>
+  <script src="../assets/js/loader.js?v=1.01.333"></script>
 </head>
 <body data-app="true">
 
@@ -81,19 +81,28 @@
   <section class="kpis kpis--4" aria-label="Résumé" aria-live="polite">
     <article class="tile">
       <div class="tile__body">
-        <p class="tile__label">Économie par mois</p>
+        <p class="tile__label">Économie mensuelle</p>
         <p class="tile__value" id="ecoMois">–</p>
       </div>
     </article>
     <article class="tile">
       <div class="tile__body">
-        <p class="tile__label">Économie par an</p>
+        <p class="tile__label">Économie annuelle</p>
         <p class="tile__value tile__value--good" id="ecoAn">–</p>
       </div>
     </article>
     <article class="tile">
       <div class="tile__body">
-        <p class="tile__label">Charges abaissées</p>
+        <p class="tile__label tile__label--with-info">
+          Charges abaissées
+          <button type="button" id="ecoNouveauInfoBtn" class="info-btn info-btn--sm" aria-label="En savoir plus sur les charges abaissées" title="En savoir plus">
+            <!-- « i » d'information : le cercle est la bordure du bouton. -->
+            <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="3.6" r="1.5" fill="currentColor"/>
+              <line x1="8" y1="7.2" x2="8" y2="13.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </p>
         <p class="tile__value" id="ecoNouveau">–</p>
       </div>
     </article>
@@ -190,13 +199,35 @@
     </div>
   </section>
 
-  <p class="back-link"><a href="../index.html">← Retour au tableau de bord</a></p>
-
 </main>
 
 <footer class="wrap foot">
   <p>Vos données restent dans ce navigateur et s'effacent avec votre historique. <button type="button" id="btnClearFooter" class="link-btn">Pour tout effacer, cliquez ici.</button></p>
 </footer>
+
+<div id="ecoNouveauInfoOverlay" class="modal-overlay" hidden>
+  <div class="modal info-pop" role="dialog" aria-modal="true" aria-labelledby="ecoNouveauInfoTitle">
+    <div class="wizard__head">
+      <p id="ecoNouveauInfoTitle" class="modal__title">Charges abaissées</p>
+      <button type="button" id="ecoNouveauInfoClose" class="icon-btn wizard__close" aria-label="Fermer">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p class="info-pop__lead">Ce que vous paieriez chaque mois en changeant d'offre.</p>
+    <div class="info-pop__plain">
+      <p class="info-pop__plain-label">Calcul :</p>
+      <p class="info-pop__formula">Charges abaissées = Charges − Économie mensuelle</p>
+    </div>
+    <div class="info-pop__block">
+      <p class="info-pop__label">Exemple</p>
+      <dl class="info-pop__calc">
+        <dt>Charges</dt><dd>1 500 €</dd>
+        <dt>Économie mensuelle</dt><dd>− 120 €</dd>
+        <dt class="info-pop__total">Charges abaissées</dt><dd class="info-pop__total">1 380 €</dd>
+      </dl>
+    </div>
+  </div>
+</div>
 
 <!-- Choix du poste de charge (wizard Comparaison) : propositions en
      boutons plutôt qu'un menu déroulant natif, plus lisible sur mobile. -->
@@ -280,13 +311,13 @@
   </div>
 </div>
 
-<script src="../assets/js/budgets.js?v=1.01.325"></script>
-<script src="../assets/js/ui.js?v=1.01.325"></script>
-<script src="../assets/js/nav.js?v=1.01.325"></script>
-<script src="../assets/js/feedback.js?v=1.01.325"></script>
-<script src="../assets/js/calc.js?v=1.01.325"></script>
-<script src="../assets/js/state.js?v=1.01.325"></script>
-<script src="../assets/js/guide.js?v=1.01.325"></script>
-<script src="../assets/js/script.js?v=1.01.325"></script>
+<script src="../assets/js/budgets.js?v=1.01.333"></script>
+<script src="../assets/js/ui.js?v=1.01.333"></script>
+<script src="../assets/js/nav.js?v=1.01.333"></script>
+<script src="../assets/js/feedback.js?v=1.01.333"></script>
+<script src="../assets/js/calc.js?v=1.01.333"></script>
+<script src="../assets/js/state.js?v=1.01.333"></script>
+<script src="../assets/js/guide.js?v=1.01.333"></script>
+<script src="../assets/js/script.js?v=1.01.333"></script>
 </body>
 </html>

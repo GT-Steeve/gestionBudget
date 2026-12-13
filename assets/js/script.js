@@ -513,8 +513,8 @@
     const msg = $('#soldeMsg');
     msg.replaceChildren();
     if (!state.revenus.length && !state.charges.length) msg.append(' ');
-    else if (solde > 0.004) msg.append('Il vous reste ', h('span', { class: 'good' }, `${eur2.format(solde)} par mois`), ' après vos charges : de quoi épargner.');
-    else if (solde < -0.004) msg.append('Vos charges dépassent vos ressources de ', h('span', { class: 'bad' }, `${eur2.format(-solde)} par mois`), '.');
+    else if (solde > 0.004) msg.append('Il vous reste ', h('span', { class: 'good' }, eur2.format(solde)), ' par mois après vos charges : de quoi épargner.');
+    else if (solde < -0.004) msg.append('Vos charges dépassent vos ressources de ', h('span', { class: 'bad' }, eur2.format(-solde)), ' par mois.');
     else msg.append('Vos ressources couvrent exactement vos charges.');
 
     renderBreakdown($('#revBreakdown'), REV_CATEGORIES, state.revenus, (r) => r.mensuel, rev,
@@ -1367,7 +1367,7 @@
     const chargesCashback = state.charges.reduce((sum, c) => sum + (c.cashbackOn !== false ? c.mensuel * cashbackFraction() : 0), 0);
     const depensesCashback = state.depenses.reduce((sum, d) => sum + (d.cashbackOn !== false ? d.montant * cashbackFraction() : 0), 0);
     if ($('#kpiCashbackCharges')) $('#kpiCashbackCharges').textContent = eur2.format(chargesCashback);
-    $('#kpiCashbackChargesSub').textContent = `${eur2.format(annual(chargesCashback))} par an`;
+    $('#kpiCashbackChargesSub').textContent = `${eur2.format(annual(chargesCashback))} / an`;
     $('#kpiCashbackDepenses').textContent = eur2.format(depensesCashback);
     if ($('#cashbackAchatsMoisSub')) $('#cashbackAchatsMoisSub').textContent = `en ${currentMonthName()}`;
     // Ligne « CashBack du mois » du tableau : charges + dépenses du mois.
@@ -1497,7 +1497,7 @@
     const chargesRoundUp = state.charges.reduce((sum, c) => sum + (c.roundUpOn !== false ? roundUpAmount(c.mensuel) : 0), 0);
     const depensesRoundUp = state.depenses.reduce((sum, d) => sum + (d.roundUpOn !== false ? roundUpAmount(d.montant) : 0), 0);
     if ($('#kpiRoundUpCharges')) $('#kpiRoundUpCharges').textContent = eur2.format(chargesRoundUp);
-    $('#kpiRoundUpChargesSub').textContent = `${eur2.format(annual(chargesRoundUp))} par an`;
+    $('#kpiRoundUpChargesSub').textContent = `${eur2.format(annual(chargesRoundUp))} / an`;
     $('#kpiRoundUpDepenses').textContent = eur2.format(depensesRoundUp);
     if ($('#roundUpAchatsMoisSub')) $('#roundUpAchatsMoisSub').textContent = `en ${currentMonthName()}`;
     // Ligne « Round Up du mois » du tableau : charges + dépenses du mois.
@@ -1610,7 +1610,7 @@
       const sum = { charge: 0, depense: 0 };
       Object.values(avantagesOf(year, month, tab)).flat().forEach((ev) => { sum[ev.type] += ev.gain; });
       $(`#kpi${key}Charges`).textContent = eur2.format(sum.charge);
-      $(`#kpi${key}ChargesSub`).textContent = `${eur2.format(annual(sum.charge))} par an`;
+      $(`#kpi${key}ChargesSub`).textContent = `${eur2.format(annual(sum.charge))} / an`;
       $(`#kpi${key}Depenses`).textContent = eur2.format(sum.depense);
       $(`#${low}AchatsMoisSub`).textContent = libelle;
       $(`#kpi${key}Mois`).textContent = `+${eur2.format(sum.charge + sum.depense)}`;
@@ -2643,9 +2643,9 @@
     const m = totalMonthly();
     const rev = totalRevenus();
     $('#kpiRevenus').textContent = eur2.format(rev);
-    $('#kpiRevenusSub').textContent = `${eur2.format(annualRevenus())} par an`;
+    $('#kpiRevenusSub').textContent = `${eur2.format(annualRevenus())} / an`;
     setSigned($('#kpiSolde'), rev - m);
-    $('#kpiSoldeSub').textContent = `${eur2.format(annualRevenus() - annual(m))} par an`;
+    $('#kpiSoldeSub').textContent = `${eur2.format(annualRevenus() - annual(m))} / an`;
     $('#kpiMensuel').textContent = eur2.format(m);
     $('#kpiNbLignes').textContent = `${state.charges.length} poste${state.charges.length > 1 ? 's' : ''}`;
 
@@ -2687,6 +2687,7 @@
     bindAvantages();
     bindScenarios();
     bindInfoModal('#soldeMoisInfoBtn', '#soldeInfoOverlay', '#soldeInfoClose');
+    bindInfoModal('#ecoNouveauInfoBtn', '#ecoNouveauInfoOverlay', '#ecoNouveauInfoClose');
     bindSynthese();
     // Pages Sauvegarder et Imprimer uniquement (report.js n'est chargé que là).
     window.Report?.bindExport({ state, totalRevenus, totalMonthly, computeSavings, computeYield, cashbackFraction, roundUpAmount, CAT_KEY });

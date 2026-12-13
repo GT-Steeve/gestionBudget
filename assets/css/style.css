@@ -1659,6 +1659,26 @@ button.choice { display: flex; flex-direction: column; align-items: flex-start; 
 .info-btn { padding: 0; }
 .info-btn svg { flex: none; }
 .info-btn--sm { width: 18px; height: 18px; }
+/* Pop-up d'explication d'une tuile : phrase d'accroche, puis blocs Calcul
+   (formule sur deux lignes) et Exemple (petite addition posée). */
+.info-pop .wizard__head { margin-bottom: 12px; }
+.info-pop > :last-child { margin-bottom: 0; }
+.info-pop .wizard__head + .modal__text { margin-top: 0; }
+.info-pop__lead { font-size: 15px; line-height: 1.5; color: var(--ink); margin: 0 0 16px; }
+.info-pop__block {
+  background: var(--wash); border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 14px; margin-bottom: 10px;
+}
+.info-pop__label { font-size: 11px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+/* Calcul : sans cadre, libellé puis formule sur une ligne. */
+.info-pop__plain { margin-bottom: 14px; }
+.info-pop__plain-label { font-size: 14px; color: var(--ink-2); margin-bottom: 2px; }
+.info-pop__formula { font-size: 14px; line-height: 1.6; color: var(--ink); font-weight: 600; }
+.info-pop__note { font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 12px; }
+.info-pop__calc { display: grid; grid-template-columns: 1fr auto; row-gap: 4px; margin: 0; font-size: 14px; }
+.info-pop__calc dt { color: var(--ink-2); padding-right: 16px; }
+.info-pop__calc dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
+.info-pop__calc .info-pop__total { padding-top: 6px; margin-top: 2px; border-top: 1px solid var(--border); font-weight: 650; color: var(--ink); }
 /* Titre de section suivi d'un petit bouton (ex. + de Répartition par habitude). */
 .h3-row { display: flex; align-items: center; gap: 8px; }
 

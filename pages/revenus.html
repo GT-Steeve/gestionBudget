@@ -27,9 +27,9 @@
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/img/favicon.png">
   <link rel="apple-touch-icon" href="../assets/img/favicon.png">
-  <link rel="stylesheet" href="../assets/css/style.css?v=1.01.325">
-  <script src="../assets/js/coin-story.js?v=1.01.325"></script>
-  <script src="../assets/js/loader.js?v=1.01.325"></script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=1.01.333">
+  <script src="../assets/js/coin-story.js?v=1.01.333"></script>
+  <script src="../assets/js/loader.js?v=1.01.333"></script>
 </head>
 <body data-app="true">
 
@@ -81,21 +81,21 @@
   <section class="kpis kpis--4" aria-label="Résumé" aria-live="polite">
     <article class="tile">
       <div class="tile__body">
-        <p class="tile__label">Ressources / mois</p>
+        <p class="tile__label">Ressources</p>
         <p class="tile__value" id="soldeRev">–</p>
       </div>
     </article>
     <article class="tile">
       <div class="tile__body">
-        <p class="tile__label">Charges / mois</p>
+        <p class="tile__label">Charges</p>
         <p class="tile__value" id="soldeCharges">–</p>
       </div>
     </article>
     <article class="tile">
       <div class="tile__body">
         <p class="tile__label tile__label--with-info">
-          Budget / mois
-          <button type="button" id="soldeMoisInfoBtn" class="info-btn info-btn--sm" aria-label="En savoir plus sur le budget par mois" title="En savoir plus">
+          Budget
+          <button type="button" id="soldeMoisInfoBtn" class="info-btn info-btn--sm" aria-label="En savoir plus sur le budget" title="En savoir plus">
             <!-- « i » d'information : le cercle est la bordure du bouton. -->
             <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true">
               <circle cx="8" cy="3.6" r="1.5" fill="currentColor"/>
@@ -108,7 +108,7 @@
     </article>
     <article class="tile">
       <div class="tile__body">
-        <p class="tile__label">Budget / an</p>
+        <p class="tile__label">Budget annuel</p>
         <p class="tile__value" id="soldeAn">–</p>
       </div>
     </article>
@@ -183,8 +183,6 @@
     </div>
   </section>
 
-  <p class="back-link"><a href="../index.html">← Retour au tableau de bord</a></p>
-
 </main>
 
 <footer class="wrap foot">
@@ -254,12 +252,27 @@
 </div>
 
 <div id="soldeInfoOverlay" class="modal-overlay" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="soldeInfoTitle">
-    <p id="soldeInfoTitle" class="modal__title">Budget par mois</p>
-    <p class="modal__text">Ce qu'il vous reste après vos charges, pour gérer vos dépenses.<br>Calcul : Budget = Ressources − Charges.<br>Les ressources ponctuelles (Économie, Réserve) comptent pour le mois, mais pas dans le calcul par an.</p>
-    <div class="modal__actions">
-      <button type="button" id="soldeInfoClose" class="btn btn--ghost">Fermer</button>
+  <div class="modal info-pop" role="dialog" aria-modal="true" aria-labelledby="soldeInfoTitle">
+    <div class="wizard__head">
+      <p id="soldeInfoTitle" class="modal__title">Budget</p>
+      <button type="button" id="soldeInfoClose" class="icon-btn wizard__close" aria-label="Fermer">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
     </div>
+    <p class="info-pop__lead">Ce qu'il vous reste après vos charges, pour gérer vos dépenses.</p>
+    <div class="info-pop__plain">
+      <p class="info-pop__plain-label">Calcul :</p>
+      <p class="info-pop__formula">Budget = Ressources − Charges</p>
+    </div>
+    <div class="info-pop__block">
+      <p class="info-pop__label">Exemple</p>
+      <dl class="info-pop__calc">
+        <dt>Ressources</dt><dd>2 000 €</dd>
+        <dt>Charges</dt><dd>− 1 500 €</dd>
+        <dt class="info-pop__total">Budget</dt><dd class="info-pop__total">500 €</dd>
+      </dl>
+    </div>
+    <p class="info-pop__note">Les ressources ponctuelles (Économie, Réserve) comptent pour le mois, mais pas dans le calcul annuel.</p>
   </div>
 </div>
 
@@ -301,13 +314,13 @@
   </div>
 </div>
 
-<script src="../assets/js/budgets.js?v=1.01.325"></script>
-<script src="../assets/js/ui.js?v=1.01.325"></script>
-<script src="../assets/js/nav.js?v=1.01.325"></script>
-<script src="../assets/js/feedback.js?v=1.01.325"></script>
-<script src="../assets/js/calc.js?v=1.01.325"></script>
-<script src="../assets/js/state.js?v=1.01.325"></script>
-<script src="../assets/js/guide.js?v=1.01.325"></script>
-<script src="../assets/js/script.js?v=1.01.325"></script>
+<script src="../assets/js/budgets.js?v=1.01.333"></script>
+<script src="../assets/js/ui.js?v=1.01.333"></script>
+<script src="../assets/js/nav.js?v=1.01.333"></script>
+<script src="../assets/js/feedback.js?v=1.01.333"></script>
+<script src="../assets/js/calc.js?v=1.01.333"></script>
+<script src="../assets/js/state.js?v=1.01.333"></script>
+<script src="../assets/js/guide.js?v=1.01.333"></script>
+<script src="../assets/js/script.js?v=1.01.333"></script>
 </body>
 </html>
