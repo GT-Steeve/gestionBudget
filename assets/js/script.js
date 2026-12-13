@@ -2648,20 +2648,13 @@
     $('#kpiSoldeSub').textContent = `${eur2.format(annualRevenus() - annual(m))} par an`;
     $('#kpiMensuel').textContent = eur2.format(m);
     $('#kpiNbLignes').textContent = `${state.charges.length} poste${state.charges.length > 1 ? 's' : ''}`;
-    $('#kpiAnnuel').textContent = eur2.format(annual(m));
 
     const eco = computeSavings();
     $('#kpiEco').textContent = eur2.format(eco.monthly);
+    // Espace insécable sans comparaison : la tuile garde la hauteur de ses voisines.
     $('#kpiEcoSub').textContent = m > 0 && eco.monthly > 0
       ? `${eur2.format(eco.annual)} /an`
-      : 'Ajoutez des comparaisons (partie 3)';
-
-    const { years, results } = computeYield();
-    const [low, high] = results;
-    $('#kpiCapLabel').textContent = `Capital dans ${years} an${years > 1 ? 's' : ''}`;
-    const kpiCap = $('#kpiCap');
-    kpiCap.replaceChildren(eur0.format(high.pts[years].balance) + ' ', h('span', { class: 'tile__unit' }, `(${fmtRate(high.rate)})`));
-    $('#kpiCapSub').textContent = `${eur0.format(low.pts[years].balance)} (${fmtRate(low.rate)})`;
+      : ' ';
   }
 
   /* ==========================================================================

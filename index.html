@@ -34,10 +34,10 @@
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/favicon.png">
   <!-- Arrivée sur le site : direction la page Dépenses (start.js). -->
-  <script src="assets/js/start.js?v=1.01.320"></script>
-  <link rel="stylesheet" href="assets/css/style.css?v=1.01.320">
-  <script src="assets/js/coin-story.js?v=1.01.320"></script>
-  <script src="assets/js/loader.js?v=1.01.320"></script>
+  <script src="assets/js/start.js?v=1.01.325"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=1.01.325">
+  <script src="assets/js/coin-story.js?v=1.01.325"></script>
+  <script src="assets/js/loader.js?v=1.01.325"></script>
 </head>
 
 <body data-app="true">
@@ -194,52 +194,37 @@
   <main class="wrap">
 
     <!-- Résumé -->
-    <section class="kpis" aria-label="Résumé" aria-live="polite">
+    <section class="kpis kpis--4" aria-label="Résumé" aria-live="polite">
       <article class="tile">
         <div class="tile__body">
-          <p class="tile__label">Ressources par mois</p>
+          <p class="tile__label">Ressources</p>
           <p class="tile__value" id="kpiRevenus">–</p>
           <p class="tile__sub" id="kpiRevenusSub">&nbsp;</p>
         </div>
-        <a class="tile__edit" href="pages/revenus.html">Modifier</a>
+        <a class="tile__pen" href="pages/revenus.html" title="Modifier" aria-label="Modifier les ressources"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2.5l2.5 2.5L5.5 13H3v-2.5L11 2.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a>
       </article>
       <article class="tile">
         <div class="tile__body">
-          <p class="tile__label">Charges par mois</p>
+          <p class="tile__label">Charges</p>
           <p class="tile__value" id="kpiMensuel">–</p>
           <p class="tile__sub" id="kpiNbLignes">&nbsp;</p>
         </div>
-        <a class="tile__edit" href="pages/charges.html">Modifier</a>
+        <a class="tile__pen" href="pages/charges.html" title="Modifier" aria-label="Modifier les charges"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2.5l2.5 2.5L5.5 13H3v-2.5L11 2.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a>
       </article>
       <article class="tile">
         <div class="tile__body">
-          <p class="tile__label">Budget par mois</p>
+          <p class="tile__label">Budget</p>
           <p class="tile__value" id="kpiSolde">–</p>
           <p class="tile__sub" id="kpiSoldeSub">&nbsp;</p>
         </div>
       </article>
       <article class="tile">
         <div class="tile__body">
-          <p class="tile__label">Charges par an</p>
-          <p class="tile__value" id="kpiAnnuel">–</p>
-          <p class="tile__sub">mensuel × 12</p>
-        </div>
-      </article>
-      <article class="tile">
-        <div class="tile__body">
-          <p class="tile__label">Économie potentielle</p>
+          <p class="tile__label">Charges réduites</p>
           <p class="tile__value tile__value--good" id="kpiEco">–</p>
           <p class="tile__sub" id="kpiEcoSub">&nbsp;</p>
         </div>
-        <a class="tile__edit" href="pages/economie.html">Modifier</a>
-      </article>
-      <article class="tile">
-        <div class="tile__body">
-          <p class="tile__label" id="kpiCapLabel">Capital placé</p>
-          <p class="tile__value" id="kpiCap">–</p>
-          <p class="tile__sub" id="kpiCapSub">&nbsp;</p>
-        </div>
-        <a class="tile__edit" href="pages/placement.html">Modifier</a>
+        <a class="tile__pen" href="pages/economie.html" title="Modifier" aria-label="Modifier les charges réduites"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2.5l2.5 2.5L5.5 13H3v-2.5L11 2.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a>
       </article>
     </section>
 
@@ -344,13 +329,14 @@
     </div>
   </div>
 
-  <script src="assets/js/budgets.js?v=1.01.320"></script>
-  <script src="assets/js/ui.js?v=1.01.320"></script>
-  <script src="assets/js/nav.js?v=1.01.320"></script>
-  <script src="assets/js/calc.js?v=1.01.320"></script>
-  <script src="assets/js/state.js?v=1.01.320"></script>
-  <script src="assets/js/guide.js?v=1.01.320"></script>
-  <script src="assets/js/script.js?v=1.01.320"></script>
+  <script src="assets/js/budgets.js?v=1.01.325"></script>
+  <script src="assets/js/ui.js?v=1.01.325"></script>
+  <script src="assets/js/nav.js?v=1.01.325"></script>
+  <script src="assets/js/feedback.js?v=1.01.325"></script>
+  <script src="assets/js/calc.js?v=1.01.325"></script>
+  <script src="assets/js/state.js?v=1.01.325"></script>
+  <script src="assets/js/guide.js?v=1.01.325"></script>
+  <script src="assets/js/script.js?v=1.01.325"></script>
 </body>
 
 </html>

@@ -386,6 +386,19 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 0;
   text-decoration: none; white-space: nowrap; cursor: pointer;
 }
 .tile__edit:hover { background: var(--wash); }
+/* Crayon en haut à droite d'une tuile de la Synthèse : ouvre la page où l'on
+   modifie ces chiffres. La tuile sert de repère (position: relative). */
+.kpis .tile { position: relative; }
+.tile__pen {
+  position: absolute; top: 0; right: 0;
+  width: 32px; height: 32px; display: grid; place-items: center;
+  color: var(--muted); text-decoration: none;
+  /* Calé dans l'angle : même arrondi que la tuile (14px) côté coin. */
+  border-radius: 0 13px 0 10px;
+}
+.tile__pen:hover, .tile__pen:focus-visible { background: var(--wash); color: var(--accent); }
+/* Place réservée au crayon : le libellé ne passe pas dessous. */
+.kpis .tile:has(.tile__pen) .tile__body { padding-right: 26px; }
 
 /* ---------- Cards ---------- */
 
@@ -2373,3 +2386,56 @@ html:not(.is-loading) .page-loader { opacity: 0; transform: translateY(-8px); }
   body:has(#historiqueOverlay:not([hidden])) .modal-list { max-height: none; overflow: visible; }
   body:has(#historiqueOverlay:not([hidden])) .modal__actions { display: none !important; }
 }
+
+/* ---------- Retours : bugs et améliorations (feedback.js) ---------- */
+
+/* Bouton rond en bas à droite, visible sur toutes les pages, sous les pop-ups. */
+.feedback-fab {
+  position: fixed; right: 20px; bottom: 20px; z-index: 60;
+  width: 48px; height: 48px; display: grid; place-items: center;
+  color: #fff; background: var(--accent); border: 0; border-radius: 50%;
+  box-shadow: var(--shadow), 0 6px 18px rgba(0, 0, 0, 0.25); cursor: pointer;
+}
+.feedback-fab:hover { filter: brightness(1.08); }
+.feedback-fab:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.feedback { max-width: 460px; max-height: calc(100vh - 40px); display: flex; flex-direction: column; }
+.feedback .modal__head { flex-wrap: wrap; }
+.feedback__body { min-height: 0; display: flex; flex-direction: column; }
+.feedback__form { display: grid; gap: 14px; }
+.feedback__field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.feedback__field .pf-seg { align-self: flex-start; }
+/* Sélecteurs Nouveau / Lire et Bug / Amélioration : cadre ajusté aux deux
+   boutons. Annule, en mobile, la grille de 4 colonnes pleine largeur du
+   simulateur de placement (.pf-seg), qui laissait un vide à droite. */
+.feedback .pf-seg { display: inline-flex; width: auto; }
+.feedback .pf-seg button { height: 30px; padding: 0 10px; font-size: 13px; }
+/* Centrés : titre puis Nouveau / Lire, et le champ Type (libellé + Bug / Amélioration). */
+.feedback .modal__head { flex-direction: column; justify-content: center; }
+.feedback .modal__head .modal__title { text-align: center; }
+.feedback__field--center { align-items: center; }
+.feedback__field--center .pf-seg { align-self: center; }
+.feedback__field textarea {
+  min-height: 110px; padding: 10px 12px; resize: vertical;
+  font: inherit; font-size: 15px; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+}
+.feedback__field textarea::placeholder { color: var(--muted); }
+.feedback__field textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+.feedback__error { font-size: 13px; color: var(--bad); }
+.feedback__error:empty { display: none; }
+.feedback__empty { font-size: 14px; color: var(--muted); text-align: center; margin: 8px 0 20px; }
+.feedback__list { list-style: none; margin: 0 0 12px; padding: 0; overflow-y: auto; min-height: 0; display: grid; gap: 10px; }
+.feedback__item { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.feedback__item-head { display: flex; align-items: center; gap: 8px; }
+.feedback__item-head .icon-btn { margin-left: auto; width: 28px; height: 28px; }
+.feedback__badge { font-size: 11px; font-weight: 650; padding: 2px 8px; border-radius: 999px; background: var(--wash); }
+.feedback__badge--bug { color: var(--bad); }
+.feedback__badge--idee { color: var(--accent); }
+.feedback__date { font-size: 12px; color: var(--muted); }
+.feedback__item-title { font-size: 14px; font-weight: 650; margin-top: 6px; overflow-wrap: anywhere; }
+.feedback__item-text { font-size: 14px; color: var(--ink-2); margin-top: 4px; white-space: pre-line; overflow-wrap: anywhere; }
+.feedback__note { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+@media (max-width: 640px) {
+  .feedback-fab { right: 14px; bottom: 14px; width: 44px; height: 44px; }
+}
+@media print { .feedback-fab { display: none !important; } }
