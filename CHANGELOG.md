@@ -1,3 +1,10 @@
+## [1.61.2](https://github.com/GT-Steeve/gestionBudget/compare/v1.61.1...v1.61.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* **ui:** retouche unslop des montants, libellés et du guide ([6be0fd2](https://github.com/GT-Steeve/gestionBudget/commit/6be0fd2fc3fdb21b5fe89a8cd2c5e1c081822eb9))
+
 ## [1.61.1](https://github.com/GT-Steeve/gestionBudget/compare/v1.61.0...v1.61.1) (2026-12-13)
 
 
