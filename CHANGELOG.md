@@ -1,3 +1,10 @@
+# [1.61.0](https://github.com/GT-Steeve/gestionBudget/compare/v1.60.4...v1.61.0) (2026-12-13)
+
+
+### Features
+
+* bouton Bugs et améliorations, tuiles de la Synthèse simplifiées ([2b4da2a](https://github.com/GT-Steeve/gestionBudget/commit/2b4da2a5884ba26baa326edbf51866da9fc7b9a2))
+
 ## [1.60.4](https://github.com/GT-Steeve/gestionBudget/compare/v1.60.3...v1.60.4) (2026-12-11)
 
 
