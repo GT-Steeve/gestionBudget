@@ -90,6 +90,7 @@ v1.27.8 = rectif mineur
 v1.27.9 = checkup
 v1.28.0 = polish synthèse + recommandation report
 v1.28.1 = polish UI
+v1.28.2 = polish DA avec unslop
 
 ** Next idea **
 réfléchir un don soutien où placement pub
