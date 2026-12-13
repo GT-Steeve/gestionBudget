@@ -33,6 +33,13 @@
 
 * **guide:** choix Tutoriel / Pré-remplie collés en bas de l'écran ([34faaf1](https://github.com/GT-Steeve/gestionBudget/commit/34faaf1fcdeb998f7b1c7f9173acaa2c69337a35))
 
+# [1.59.0](https://github.com/GT-Steeve/gestionBudget/compare/v1.58.0...v1.59.0) (2026-12-01)
+
+
+### Features
+
+* **nav:** changement de budget en pop-up et Guide en icône sur mobile ([cbdf48a](https://github.com/GT-Steeve/gestionBudget/commit/cbdf48a34ecec719740ebeec2d6a98167783fb69))
+
 # [1.58.0](https://github.com/GT-Steeve/gestionBudget/compare/v1.57.0...v1.58.0) (2026-11-28)
 
 

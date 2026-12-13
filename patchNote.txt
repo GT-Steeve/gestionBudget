@@ -15,7 +15,6 @@ v1.00.6 = exportation et impression
 v1.00.7 = polish balise Open Graph + icone onglet
 v1.05.0 = nouvelle page annexe + polish IU général
 v1.05.1 = nouvelle page dépenses + historique mensuel + export PDF + polish UI
-v1.05.2 = ajoute la catégorie Cadeau aux dépenses
 v1.05.2 = ajout catégorie Cadeau dans la page dépense
 v1.05.3 = ajout catégorie dépense et charge + polish UI
 v1.05.4 = ajout catégorie revenue, charge et polish UI économie
@@ -88,6 +87,7 @@ v1.27.3 = polish UX remplace texte solde par budget
 v1.27.4 = polish UI pop-up quick swap budget
 v1.27.5 = renommer le budget pop-up swap budget
 v1.27.8 = rectif mineur
+v1.27.9 = checkup
 
 ** Next idea **
 réfléchir un don soutien où placement pub

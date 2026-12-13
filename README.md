@@ -5,7 +5,7 @@ cashback et arrondi automatique, économies potentielles, simulation de
 placement, exemples de produits financiers et synthèse visuelle,
 **le tout avec AUCUNE FUITE DE DONNÉE !!**
 
-**Version actuelle :** v1.27.8 (historique dans [`patchNote.txt`](patchNote.txt))
+**Version actuelle :** v1.27.9 (historique dans [`patchNote.txt`](patchNote.txt))
 
 **Démo en ligne :** https://gt-steeve.github.io/gestionBudget/
 
@@ -173,6 +173,22 @@ placement, exemples de produits financiers et synthèse visuelle,
   Content-Security-Policy (`connect-src 'none'`, aucun script ni fichier
   externe) : même un script ajouté par erreur ne pourrait rien envoyer.
   `npm run build` échoue si une page n'en a pas.
+
+  **Pourquoi bloquer les connexions ?** Ça sert aux deux : contre les
+  intrusions, et surtout contre la fuite de données. L'application manipule
+  des données financières personnelles et lit des contenus qui viennent de
+  l'extérieur : des fichiers importés (`.gbudget`, Word, PDF) et des noms
+  saisis. Si un jour un bug laissait passer du code caché dans un de ces
+  contenus (une attaque « XSS », c'est-à-dire une injection de script), deux
+  protections s'appliquent :
+  - **Contre l'intrusion** : `script-src 'self'`. Le navigateur n'exécute que
+    les fichiers JS du site, jamais un script glissé dans la page ou chargé
+    depuis un autre site.
+  - **Contre la fuite** : `connect-src 'none'`, `img-src 'self' data:` et
+    `form-action 'none'`. Même si un script malveillant tournait quand même,
+    il ne pourrait rien envoyer : ni requête réseau, ni « fausse image » vers
+    un serveur pirate (une technique classique pour faire sortir des données),
+    ni envoi de formulaire.
 
 ## Utilisation
 
