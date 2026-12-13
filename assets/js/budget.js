@@ -221,11 +221,7 @@
   });
 
   /** Ouvre le budget d'exemple ; le bouton « Fermer l'exemple » (nav.js) ramène ici. */
-  const openExample = () => {
-    Budgets.openExample();
-    location.href = '../index.html';
-  };
-  document.getElementById('btnOpenExample').addEventListener('click', openExample);
+  document.getElementById('btnOpenExample').addEventListener('click', () => Budgets.openExample('../index.html'));
 
   /* ---------- Importer un budget ----------
      Fichier de sauvegarde .gbudget de la page Sauvegarder (« Votre budget »),

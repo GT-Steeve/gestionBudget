@@ -28,7 +28,7 @@
   // .docx / PDF « Rapport + données » des anciennes versions) : seul un
   // fichier qui la porte peut être importé. Ce n'est pas une signature (tout
   // le code est public) ; les valeurs importées sont de toute façon nettoyées
-  // une à une par script.js (loadState) avant d'être affichées.
+  // une à une par state.js (BudgetState.load) avant d'être affichées.
   const EXPORT_APP = 'gestion-budget';
   const EXPORT_FORMAT = 1;
   const BUDGET_EXT = 'gbudget';
@@ -66,7 +66,7 @@
     return id;
   };
 
-  /** Données d'un budget vide, au format lu par script.js (loadState) : sans
+  /** Données d'un budget vide, au format lu par state.js (BudgetState.load) : sans
       elles, un budget sans données s'ouvrirait sur l'exemple pré-rempli. */
   const emptyState = () => ({
     revenus: [], charges: [], depenses: [], depensesHistorique: [], scenarios: [], appliquees: [],
@@ -105,7 +105,7 @@
   function readExport(payload) {
     if (!isObject(payload) || payload.app !== EXPORT_APP || payload.format !== EXPORT_FORMAT) return null;
     const data = payload.data;
-    // Mêmes conditions que script.js (loadState) pour ne pas retomber sur l'exemple.
+    // Mêmes conditions que state.js (BudgetState.load) pour ne pas retomber sur un budget vide.
     if (!isObject(data) || !Array.isArray(data.charges) || !Array.isArray(data.scenarios) || !isObject(data.yield)) return null;
     const lists = ['revenus', 'charges', 'depenses', 'depensesHistorique', 'produits', 'habitudes', 'scenarios',
       'appliquees'];
@@ -196,8 +196,9 @@
       return budget;
     },
     /** Active le budget d'exemple (créé au besoin), en retenant le budget en
-        cours pour y revenir à la fermeture. */
-    openExample() {
+        cours pour y revenir à la fermeture. goTo : page à ouvrir ensuite
+        (la Synthèse), pour les boutons de Paramètres et du Guide. */
+    openExample(goTo) {
       const reg = readRegistry();
       let exemple = reg.budgets.find((p) => p.exemple);
       if (!exemple) {
@@ -207,6 +208,7 @@
       if (reg.active !== exemple.id) reg.retour = reg.active;
       reg.active = exemple.id;
       writeRegistry(reg);
+      if (goTo) location.href = goTo;
       return exemple;
     },
     /** Quitte l'exemple : le budget d'exemple est supprimé avec ses données

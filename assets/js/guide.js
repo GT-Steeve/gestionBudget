@@ -57,11 +57,7 @@
     };
     // Budget déjà rempli : rien n'est remplacé, on ouvre le budget d'exemple à
     // part, comme « Visualiser » sur la page Paramètres (budget.js).
-    const openExample = () => {
-      Budgets.openExample();
-      location.href = url('index.html');
-    };
-    simulate.addEventListener('click', () => (Budgets.hasData(budget.id) ? openExample() : fill()));
+    simulate.addEventListener('click', () => (Budgets.hasData(budget.id) ? Budgets.openExample(url('index.html')) : fill()));
     document.getElementById('btnGuideStart').addEventListener('click', start);
     return;
   }
