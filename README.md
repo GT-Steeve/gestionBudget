@@ -5,7 +5,7 @@ cashback et arrondi automatique, économies potentielles, simulation de
 placement, exemples de produits financiers et synthèse visuelle,
 **le tout avec AUCUNE FUITE DE DONNÉE !!**
 
-**Version actuelle :** v1.27.9 (historique dans [`patchNote.txt`](patchNote.txt))
+**Version actuelle :** v1.28.0 (historique dans [`patchNote.txt`](patchNote.txt))
 
 **Démo en ligne :** https://gt-steeve.github.io/gestionBudget/
 
@@ -84,8 +84,14 @@ placement, exemples de produits financiers et synthèse visuelle,
   datée). Accessible depuis l'Annexe.
 - **Annexe** — lexique des termes financiers courants (action, obligation,
   ETF, cashback, arrondi automatique).
-- **Synthèse graphique** — camembert de répartition des dépenses et graphique
+- **Synthèse graphique** — quatre tuiles en haut (Ressources, Charges,
+  Budget, Charges réduites, avec un crayon dans l'angle pour aller les
+  modifier), puis un camembert de répartition des dépenses et un graphique
   en barres, par mois ou par an.
+- **Bugs et améliorations** — bouton rond en bas à droite de chaque page : un
+  pop-up pour noter un bug ou une idée (type, titre, date, commentaire) et un
+  onglet pour relire et effacer les retours déposés. Ils restent sur
+  l'appareil, rien n'est envoyé.
 - **Sauvegarder** — page dédiée, qui commence par un choix :
   - **Dans un document** : un rapport à lire, imprimer ou partager, au format
     **PDF** (fenêtre d'impression du navigateur, « Enregistrer en PDF »),
