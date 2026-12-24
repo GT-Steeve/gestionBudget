@@ -59,6 +59,19 @@ describe('Feedback', () => {
     expect(fb.list()).toEqual([]);
   });
 
+  it('updates an item, keeps its id and order, refuses an empty title', () => {
+    const storage = fakeStorage();
+    const Feedback = createFeedback(storage);
+    const a = Feedback.add({ type: 'bug', titre: 'A', texte: 'texte a', date: '2026-12-20' }, 1);
+    const b = Feedback.add({ type: 'bug', titre: 'B', texte: 'texte b', date: '2026-12-21' }, 2);
+    const up = Feedback.update(a.id, { type: 'idee', titre: ' A modifié ', texte: 'nouveau' });
+    expect(up).toMatchObject({ id: a.id, type: 'idee', titre: 'A modifié', texte: 'nouveau', date: '2026-12-20', cree: 1 });
+    expect(Feedback.list().map((r) => r.titre)).toEqual(['B', 'A modifié']);
+    expect(Feedback.update(b.id, { titre: '  ' })).toBeNull();
+    expect(Feedback.list()[0].titre).toBe('B');
+    expect(Feedback.update('inconnu', { titre: 'X' })).toBeNull();
+  });
+
   it('formats today as AAAA-MM-JJ in local time', () => {
     const fb = createFeedback(fakeStorage());
     expect(fb.today(new Date(2026, 0, 5))).toBe('2026-01-05');

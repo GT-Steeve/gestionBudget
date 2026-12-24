@@ -2421,7 +2421,9 @@ html:not(.is-loading) .page-loader { opacity: 0; transform: translateY(-8px); }
 }
 .feedback-fab:hover { filter: brightness(1.08); }
 .feedback-fab:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-.feedback { max-width: 460px; max-height: calc(100vh - 40px); display: flex; flex-direction: column; }
+/* Hauteur divisée par le zoom de la taille d'affichage (115 %…), comme les autres pop-ups :
+   sinon, en grand sur mobile, titre et boutons sortaient de l'écran. */
+.feedback { max-width: 460px; max-height: calc(100dvh / var(--zoom, 1) - 40px); display: flex; flex-direction: column; }
 .feedback .modal__head { flex-wrap: wrap; }
 .feedback__body { min-height: 0; display: flex; flex-direction: column; }
 .feedback__form { display: grid; gap: 14px; }
@@ -2435,6 +2437,13 @@ html:not(.is-loading) .page-loader { opacity: 0; transform: translateY(-8px); }
 /* Centrés : titre puis Nouveau / Lire, et le champ Type (libellé + Bug / Amélioration). */
 .feedback .modal__head { flex-direction: column; justify-content: center; }
 .feedback .modal__head .modal__title { text-align: center; }
+/* Croix toujours visible en haut à droite (même avec une longue liste). */
+.feedback { position: relative; }
+.feedback .feedback__close { position: absolute; top: 12px; right: 12px; margin: 0; }
+/* Crayon de la vue en grand : bleu au survol (la corbeille, elle, passe en rouge). */
+.feedback__pen:hover { color: var(--accent); }
+/* Seule la liste (ou le formulaire de modification) défile : en-tête, onglets et boutons restent visibles. */
+.feedback__form--edit { min-height: 0; overflow-y: auto; padding: 2px; }
 .feedback__field--center { align-items: center; }
 .feedback__field--center .pf-seg { align-self: center; }
 .feedback__field textarea {
@@ -2457,6 +2466,16 @@ html:not(.is-loading) .page-loader { opacity: 0; transform: translateY(-8px); }
 .feedback__date { font-size: 12px; color: var(--muted); }
 .feedback__item-title { font-size: 14px; font-weight: 600; margin-top: 6px; overflow-wrap: anywhere; }
 .feedback__item-text { font-size: 14px; color: var(--ink-2); margin-top: 4px; white-space: pre-line; overflow-wrap: anywhere; }
+/* Liste : carte cliquable, commentaire coupé à 3 lignes (texte complet en grand). */
+.feedback__item--open { cursor: pointer; transition: border-color .15s ease, background-color .15s ease; }
+.feedback__item--open:hover { border-color: var(--accent); background: var(--wash); }
+.feedback__item--open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.feedback__item--open .feedback__item-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+/* Un retour en grand : pop-up élargie, texte plus gros qui défile s'il est long. */
+.feedback.feedback--large { max-width: 640px; }
+.feedback__detail { min-height: 0; overflow-y: auto; margin-bottom: 16px; padding: 4px 2px; }
+.feedback__detail-title { font-size: 19px; font-weight: 650; line-height: 1.35; margin: 12px 0 0; color: var(--ink); overflow-wrap: anywhere; }
+.feedback__detail-text { font-size: 16px; line-height: 1.6; color: var(--ink-2); margin-top: 10px; white-space: pre-line; overflow-wrap: anywhere; }
 .feedback__note { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
 @media (max-width: 640px) {
   .feedback-fab { right: 14px; bottom: 14px; width: 44px; height: 44px; }
