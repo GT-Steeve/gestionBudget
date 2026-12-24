@@ -1,3 +1,10 @@
+## [1.61.3](https://github.com/GT-Steeve/gestionBudget/compare/v1.61.2...v1.61.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* **feedback:** retour en grand, modification au crayon, pop-up toujours fermable ([c5c09f4](https://github.com/GT-Steeve/gestionBudget/commit/c5c09f4f5e3e295af6e6e742ee482a630111fa99))
+
 ## [1.61.2](https://github.com/GT-Steeve/gestionBudget/compare/v1.61.1...v1.61.2) (2026-12-13)
 
 
