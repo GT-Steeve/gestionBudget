@@ -1,3 +1,10 @@
+# [1.63.0](https://github.com/GT-Steeve/gestionBudget/compare/v1.62.0...v1.63.0) (2026-12-27)
+
+
+### Features
+
+* retours utilisateurs (catégories, synthèse, suivi, placement, clavier mobile) ([2268d82](https://github.com/GT-Steeve/gestionBudget/commit/2268d82e60e3aabed51a03f011ce7df0e5e01c5e))
+
 # [1.62.0](https://github.com/GT-Steeve/gestionBudget/compare/v1.61.3...v1.62.0) (2026-12-27)
 
 
