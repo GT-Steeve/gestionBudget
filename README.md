@@ -5,7 +5,7 @@ cashback et arrondi automatique, économies potentielles, simulation de
 placement, exemples de produits financiers et synthèse visuelle,
 **le tout avec AUCUNE FUITE DE DONNÉE !!**
 
-**Version actuelle :** v1.28.3 (historique dans [`patchNote.txt`](patchNote.txt))
+**Version actuelle :** v1.28.4 (historique dans [`patchNote.txt`](patchNote.txt))
 
 **Démo en ligne :** https://gt-steeve.github.io/gestionBudget/
 
@@ -93,7 +93,10 @@ placement, exemples de produits financiers et synthèse visuelle,
   onglet pour relire et effacer les retours déposés. Un appui sur un retour
   l'affiche en grand (commentaire complet), avec un crayon pour le modifier
   (Retour / Valider) ; une croix ferme la pop-up à tout moment et seule la
-  liste défile, même avec beaucoup de retours. Ils restent sur l'appareil,
+  liste défile, même avec beaucoup de retours. Le bouton rond **Envoyer** (avion
+  en papier, en haut à gauche) télécharge tous les retours dans un fichier
+  Markdown (`retours-AAAA-MM-JJ.md`, bugs puis améliorations), prêt à être
+  résumé en prompt. Ils restent sur l'appareil,
   rien n'est envoyé.
 - **Sauvegarder** — page dédiée, qui commence par un choix :
   - **Dans un document** : un rapport à lire, imprimer ou partager, au format

@@ -92,6 +92,7 @@ v1.28.0 = polish synthèse + recommandation report
 v1.28.1 = polish UI
 v1.28.2 = polish DA avec unslop
 v1.28.3 = polish pop-up report / amélioration
+v1.28.4 = bouton rond Envoyer (avion en papier) : export des retours en Markdown
 
 ** Next idea **
 réfléchir un don soutien où placement pub
