@@ -72,6 +72,17 @@ describe('Feedback', () => {
     expect(Feedback.update('inconnu', { titre: 'X' })).toBeNull();
   });
 
+  it('exports every item as Markdown, bugs then improvements', () => {
+    const Feedback = createFeedback(fakeStorage());
+    Feedback.add({ type: 'idee', titre: 'Thème', texte: 'Mode sombre', date: '2026-12-26' }, 1);
+    Feedback.add({ type: 'bug', titre: 'Total', texte: 'Ne bouge pas', date: '2026-12-20' }, 2);
+    const md = Feedback.toMarkdown(undefined, new Date(2026, 11, 27));
+    expect(md).toContain('Exporté le 2026-12-27 · 2 retours');
+    expect(md.indexOf('## Bugs (1)')).toBeLessThan(md.indexOf('## Améliorations (1)'));
+    expect(md).toContain('### 1. Total\n\n- Date : 2026-12-20\n\nNe bouge pas');
+    expect(createFeedback(fakeStorage()).toMarkdown()).toContain('0 retour\n');
+  });
+
   it('formats today as AAAA-MM-JJ in local time', () => {
     const fb = createFeedback(fakeStorage());
     expect(fb.today(new Date(2026, 0, 5))).toBe('2026-01-05');

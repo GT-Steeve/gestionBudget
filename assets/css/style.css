@@ -2440,6 +2440,15 @@ html:not(.is-loading) .page-loader { opacity: 0; transform: translateY(-8px); }
 /* Croix toujours visible en haut à droite (même avec une longue liste). */
 .feedback { position: relative; }
 .feedback .feedback__close { position: absolute; top: 12px; right: 12px; margin: 0; }
+/* Envoyer : rond, avion en papier blanc, en haut à gauche (en miroir de la croix). */
+.feedback__send {
+  position: absolute; top: 12px; left: 12px;
+  width: 34px; height: 34px; display: grid; place-items: center; padding: 0;
+  color: #fff; background: var(--accent); border: 0; border-radius: 50%; cursor: pointer;
+}
+.feedback__send[hidden] { display: none; }
+.feedback__send:hover { filter: brightness(1.08); }
+.feedback__send:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 /* Crayon de la vue en grand : bleu au survol (la corbeille, elle, passe en rouge). */
 .feedback__pen:hover { color: var(--accent); }
 /* Seule la liste (ou le formulaire de modification) défile : en-tête, onglets et boutons restent visibles. */

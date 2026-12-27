@@ -7,6 +7,8 @@
    - Lire : les retours déposés, du plus récent au plus ancien, avec Effacer ;
      un appui sur un retour l'affiche en grand (Retour / Effacer), où un
      crayon permet de le modifier (Retour / Valider).
+   - Bouton rond en haut à gauche (avion en papier, « Envoyer ») : télécharge
+     tous les retours dans un fichier Markdown (bugs puis améliorations).
    Une croix en haut à droite ferme la pop-up ; seule la liste défile.
    Les retours restent sur l'appareil (localStorage, clé à part des budgets :
    changer de budget ou effacer un budget ne les touche pas). Rien n'est
@@ -89,6 +91,26 @@
       const list = read();
       const next = list.filter((r) => r.id !== id);
       return next.length !== list.length && write(next);
+    },
+    /** Tous les retours en Markdown, bugs puis améliorations (du plus récent au
+        plus ancien), prêts à être résumés en prompt. */
+    toMarkdown(items = api.list(), now = new Date()) {
+      const lines = [
+        '# Retours — Gestion budget',
+        '',
+        `Exporté le ${today(now)} · ${items.length} retour${items.length > 1 ? 's' : ''}`,
+        ''
+      ];
+      const groups = [['bug', 'Bugs'], ['idee', 'Améliorations']];
+      for (const [type, heading] of groups) {
+        const group = items.filter((r) => r.type === type);
+        if (!group.length) continue;
+        lines.push(`## ${heading} (${group.length})`, '');
+        group.forEach((r, i) => {
+          lines.push(`### ${i + 1}. ${r.titre}`, '', `- Date : ${r.date || 'sans date'}`, '', r.texte, '');
+        });
+      }
+      return lines.join('\n');
     }
   };
 
@@ -103,10 +125,22 @@
     const ICON = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A1.5 1.5 0 0 1 4 14.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6.5v4.5M12 13.4v.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
     const PEN = '<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2.5l2.5 2.5L5.5 13H3v-2.5L11 2.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
     const TRASH = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v1.5M4.5 4.5l.6 8.4a1 1 0 0 0 1 .9h3.8a1 1 0 0 0 1-.9l.6-8.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 7.5v4M9.5 7.5v4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+    // Avion en papier poussé par le vent (traits à gauche).
+    const SEND = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 9.5 13.5M21 3l-6.5 18-3.4-7.6L3.5 10Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M2 15.5h4M3.5 19h4.5M2 22h2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
     const fmtDate = (iso) => {
       if (!iso) return 'Sans date';
       const [y, m, d] = iso.split('-').map(Number);
       return new Date(y, m - 1, d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    };
+
+    /** Télécharge les retours dans retours-AAAA-MM-JJ.md (rien ne quitte l'appareil). */
+    const downloadMarkdown = (items) => {
+      const url = URL.createObjectURL(new Blob([Feedback.toMarkdown(items)], { type: 'text/markdown;charset=utf-8' }));
+      const link = h('a', { href: url, download: `retours-${Feedback.today()}.md` });
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
 
     const fab = h('button', {
@@ -147,13 +181,21 @@
       // Croix toujours visible en haut à droite : fermer, même avec une longue liste.
       const closeBtn = h('button', { type: 'button', class: 'icon-btn wizard__close feedback__close', 'aria-label': 'Fermer la fenêtre', title: 'Fermer', onclick: () => close() });
       closeBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+      // Bouton rond en haut à gauche : télécharge tous les retours en Markdown
+      // (masqué tant qu'il n'y a aucun retour).
+      const sendBtn = h('button', {
+        type: 'button', class: 'feedback__send', title: 'Envoyer : télécharger les retours (Markdown)',
+        'aria-label': 'Envoyer : télécharger tous les retours en Markdown', onclick: () => downloadMarkdown(Feedback.list())
+      });
+      sendBtn.innerHTML = SEND;
       const modal = h('div', { class: 'modal feedback', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'feedbackTitle' },
-        h('div', { class: 'modal__head' }, title, tabs, closeBtn), body);
+        h('div', { class: 'modal__head' }, sendBtn, title, tabs, closeBtn), body);
       const overlay = h('div', { class: 'modal-overlay' }, modal);
       document.body.append(overlay);
 
       const renderTabs = () => {
         const n = Feedback.list().length;
+        sendBtn.hidden = !n;
         tabs.replaceChildren(
           h('button', { type: 'button', 'aria-pressed': String(tab === 'nouveau'), onclick: () => show('nouveau') }, 'Nouveau'),
           h('button', { type: 'button', 'aria-pressed': String(tab === 'lire'), onclick: () => show('lire') }, n ? `Lire (${n})` : 'Lire'));
@@ -276,7 +318,7 @@
         detail = null;
         mode = null;
         body.replaceChildren(list,
-          h('p', { class: 'feedback__note' }, 'Ces retours restent sur cet appareil : ils ne sont envoyés nulle part.'),
+          h('p', { class: 'feedback__note' }, 'Ces retours restent sur cet appareil. L\'avion en papier, en haut à gauche, les télécharge tous dans un fichier Markdown.'),
           h('div', { class: 'modal__actions' }, h('button', { type: 'button', class: 'btn btn--ghost', onclick: () => close() }, 'Fermer')));
       }
 
