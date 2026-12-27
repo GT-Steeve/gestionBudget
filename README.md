@@ -5,7 +5,7 @@ cashback et arrondi automatique, économies potentielles, simulation de
 placement, exemples de produits financiers et synthèse visuelle,
 **le tout avec AUCUNE FUITE DE DONNÉE !!**
 
-**Version actuelle :** v1.28.4 (historique dans [`patchNote.txt`](patchNote.txt))
+**Version actuelle :** v1.29.0 (historique dans [`patchNote.txt`](patchNote.txt))
 
 **Démo en ligne :** https://gt-steeve.github.io/gestionBudget/
 
@@ -27,10 +27,13 @@ placement, exemples de produits financiers et synthèse visuelle,
   par an (« Ponctuel » dans la colonne Annuel), et affichées dans Suivi
   seulement dans leur mois. Le **budget** = ressources − charges (par mois et
   par an), et le **budget restant** de la page Dépenses en retire les
-  dépenses du mois. Les dépenses se suivent
-  au mois, avec un historique des mois précédents : un mois à la fois, choisi
-  avec des flèches comme dans Suivi (une flèche disparaît quand il n'y a plus
-  de mois archivé de ce côté).
+  dépenses du mois. Catégories de dépenses dont **Fast-food**, **Repas
+  travail** et **Beauté**. La page Revenus résume Ressources et Budget du
+  mois. Sur mobile, l'écran s'adapte au clavier : la pop-up reste au-dessus
+  et le champ saisi reste visible. Les dépenses se suivent
+  au mois ; un bouton Suivi mène au calendrier. Le Suivi donne accès à
+  l'historique des mois précédents (bouton Historique, sous le calendrier) : un mois à la fois, choisi avec des flèches (une flèche
+  disparaît quand il n'y a plus de mois archivé de ce côté).
 - **Pop-up Détail** (bouton œil sur chaque revenu, charge et dépense) —
   libellé, catégorie, montant, annuel, cashback et RoundUp, avec la date et
   l'heure d'ajout. Le bouton **Modifier** rend ces valeurs éditables
@@ -71,11 +74,12 @@ placement, exemples de produits financiers et synthèse visuelle,
 - **Simulateur de placement** — construire un placement long terme en 3 étapes
   puis un aperçu : **Objectif** (épargne de départ, versement mensuel avec
   exemples prêts à l'emploi et bouton « Simuler avec mes économies
-  mensuelles », durée, rendement hypothétique, courbe du compte), **Produits** (catalogue d'ETF, d'actions
+  mensuelles », durée, rendement hypothétique avec un avis selon le taux —
+  prudent, modéré, dynamique ou très optimiste —, courbe du compte), **Produits** (catalogue d'ETF, d'actions
   et d'obligations, repris aussi de la page Produits financiers, avec fiche,
   top 10 et rendement moyen, produits à créer ou à modifier),
   **Répartition** (montant au départ et par mois sur chaque produit, sans
-  dépasser le budget) et **Aperçu** (liste d'achats et exposition par
+  dépasser le budget ; un œil après le nom rouvre la fiche du produit) et **Aperçu** (liste d'achats et exposition par
   sociétés, secteurs et pays). Les données sont gardées dans le budget actif.
 - **Produits financiers** — exemples concrets d'actions, d'obligations et
   d'ETF (dont des ETN crypto) classés par onglets, avec ISIN et un bouton
@@ -84,9 +88,9 @@ placement, exemples de produits financiers et synthèse visuelle,
   datée). Accessible depuis l'Annexe.
 - **Annexe** — lexique des termes financiers courants (action, obligation,
   ETF, cashback, arrondi automatique).
-- **Synthèse graphique** — quatre tuiles en haut (Ressources, Charges,
-  Budget, Charges réduites, avec un crayon dans l'angle pour aller les
-  modifier), puis un camembert de répartition des dépenses et un graphique
+- **Synthèse graphique** — quatre tuiles cliquables en haut (Ressources,
+  Charges, Budget vers le Suivi, Charges + dépenses du mois vers les
+  Dépenses), puis un camembert de répartition des dépenses et un graphique
   en barres, par mois ou par an.
 - **Bugs et améliorations** — bouton rond en bas à droite de chaque page : un
   pop-up pour noter un bug ou une idée (type, titre, date, commentaire) et un
