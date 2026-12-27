@@ -55,7 +55,10 @@
       'Santé': 'Ex. Pharmacie, médecin, opticien',
       'Amende': 'Ex. Amende en ligne (ANTAI), mairie',
       'Imprévu': 'Ex. Garage, plombier',
-      'Restaurant': 'Ex. Pizzeria, Uber Eats, fast-food',
+      'Restaurant': 'Ex. Pizzeria, restaurant japonais, brasserie',
+      'Fast-food': 'Ex. McDonald\'s, Burger King, kebab, Uber Eats',
+      'Repas travail': 'Ex. Cantine, boulangerie le midi, ticket resto',
+      'Beauté': 'Ex. Sephora, parfumerie, maquillage, coiffeur',
       'Épargne': 'Ex. Livret A à ma banque',
       'Placement': 'Ex. PEA, courtier en ligne',
       'Autre': 'Ex. En ligne, mairie, chez un particulier'
@@ -79,7 +82,7 @@
   const MONTHS = Calc.MONTHS;
   const { CATEGORIES, REV_CATEGORIES, DEP_CATEGORIES, ROUND_UP_OPTIONS,
     uid, num, clamp, readRate, isPonctuel } = BudgetState;
-  const { $, h, s, MOBILE_QUERY, eur2, eur0, eurCompact, pct1, rateNf, fmtRate, capitalize, monthLabel,
+  const { $, h, s, MOBILE_QUERY, eur2, eur0, eurCompact, pct1, rateNf, fmtRate, capitalize,
     currentMonthName, openModal, confirmDialog: confirmDelete, bindInfoModal,
     openPicker, pickerOpt, pickCategory, bindAddWizard, bindResponsiveTrigger,
     niceScale, arcPath, ringPath, roundUpOf, itemDetails, fmtAjoutDate } = UI;
@@ -506,9 +509,7 @@
     setAllText('.rev-tot-mensuel', eur2.format(rev));
     setAllText('.rev-tot-annuel', eur2.format(annualRevenus()));
     $('#soldeRev').textContent = eur2.format(rev);
-    $('#soldeCharges').textContent = eur2.format(ch);
     setSigned($('#soldeMois'), solde);
-    setSigned($('#soldeAn'), annualRevenus() - annual(ch));
 
     const msg = $('#soldeMsg');
     msg.replaceChildren();
@@ -746,10 +747,22 @@
     const habitudes = renderSuiviSection(SUIVI.habitude, total, (d) => d.habitude, (d) => d.montant);
     const an = $('#depHabitudeAn');
     if (an && habitudes.length) {
-      // « Sur un an à ce rythme : » puis une habitude par ligne, la plus chère d'abord.
-      an.replaceChildren('Sur un an à ce rythme :', ...habitudes
-        .sort((x, y) => y.total - x.total)
-        .flatMap((r) => [h('br'), `${r.nom} ≈ ${eur0.format(r.total * 12)}`]));
+      // Encadré « Sur un an, à ce rythme » : titre centré, une habitude par
+      // ligne (la plus chère d'abord) avec son coût sur 12 mois, puis le total.
+      const rows = habitudes.sort((x, y) => y.total - x.total);
+      const year = rows.reduce((sum, r) => sum + r.total * 12, 0);
+      // Pas de ligne Total pour une seule habitude (filter : replaceChildren
+      // afficherait « null » en texte).
+      an.replaceChildren(...[
+        h('p', { class: 'habit-year__title' }, 'Sur un an, à ce rythme'),
+        h('ul', { class: 'habit-year__list' }, rows.map((r) => h('li', {},
+          h('span', { class: 'habit-year__name' }, r.nom),
+          h('span', { class: 'habit-year__amount' }, `≈ ${eur0.format(r.total * 12)} / an`)))),
+        rows.length > 1
+          ? h('p', { class: 'habit-year__total' }, h('span', {}, 'Total'), h('span', {}, `≈ ${eur0.format(year)} / an`))
+          : null,
+        h('p', { class: 'habit-year__hint' }, 'Estimation : le mois en cours multiplié par 12.')
+      ].filter(Boolean));
     }
   }
 
@@ -1169,56 +1182,6 @@
     }
   }
 
-  /** Pop-up Historique : un mois archivé à la fois, comme la page Suivi.
-      state.depensesHistorique va du plus récent au plus ancien ; histIndex
-      est le mois affiché (0 = le plus récent, ouvert en premier). La flèche
-      gauche recule d'un mois archivé, la droite avance ; une flèche sans
-      mois de ce côté est masquée. */
-  let histIndex = 0;
-  function renderHistorique() {
-    const box = $('#historiqueList');
-    if (!box) return;
-    const months = state.depensesHistorique;
-    const nav = $('#historiqueNav');
-    nav.hidden = !months.length;
-    if (!months.length) {
-      box.replaceChildren(h('p', { class: 'note' }, 'Aucun mois précédent enregistré pour le moment.'));
-      return;
-    }
-    histIndex = Math.min(Math.max(histIndex, 0), months.length - 1);
-    const m = months[histIndex];
-    $('#historiqueMois').textContent = capitalize(monthLabel(m.mois));
-    // visibility (et non hidden) : le titre reste centré entre les deux emplacements.
-    const prev = $('#historiquePrev');
-    const next = $('#historiqueNext');
-    const hasPrev = histIndex < months.length - 1;
-    const hasNext = histIndex > 0;
-    // Flèche masquée sous le focus : on le rend à l'autre flèche (ou au titre du pop-up).
-    if ((!hasPrev && document.activeElement === prev) || (!hasNext && document.activeElement === next)) {
-      (hasPrev ? prev : hasNext ? next : $('#historiqueClose')).focus();
-    }
-    prev.style.visibility = hasPrev ? '' : 'hidden';
-    next.style.visibility = hasNext ? '' : 'hidden';
-    prev.disabled = !hasPrev;
-    next.disabled = !hasNext;
-
-    const items = [...m.items].sort((x, y) => String(x.ajout || '').localeCompare(String(y.ajout || '')));
-    box.replaceChildren(items.length
-      ? h('table', { class: 'table' },
-        h('thead', {}, h('tr', {},
-          h('th', { scope: 'col' }, 'Catégorie'),
-          h('th', { scope: 'col' }, 'Libellé'),
-          h('th', { scope: 'col', class: 'num' }, 'Montant (€)'))),
-        h('tbody', {}, ...items.map((d) => h('tr', {},
-          h('td', {}, d.categorie),
-          h('td', {}, d.nom),
-          h('td', { class: 'num' }, eur2.format(d.montant))))),
-        h('tfoot', {}, h('tr', {},
-          h('th', { scope: 'row', colspan: 2 }, 'Total'),
-          h('td', { class: 'num' }, eur2.format(m.total)))))
-      : h('p', { class: 'note' }, 'Aucune dépense ce mois-là.'));
-  }
-
   /* ---------- Synthèse des habitudes ---------- */
 
   // Pistes selon le motif donné (mots-clés, accents et majuscules ignorés).
@@ -1296,28 +1259,10 @@
     btn.addEventListener('click', renderHabitudeSynth);
   }
 
-  function bindHistorique() {
-    const btn = $('#btnHistorique');
-    if (!btn) return;
-    bindInfoModal('#btnHistorique', '#historiqueOverlay', '#historiqueClose');
-    // Ouverture : toujours sur le mois archivé le plus récent.
-    btn.addEventListener('click', () => { histIndex = 0; renderHistorique(); });
-    const step = (delta) => { histIndex += delta; renderHistorique(); };
-    $('#historiquePrev').addEventListener('click', () => step(1));
-    $('#historiqueNext').addEventListener('click', () => step(-1));
-    // Flèches du clavier, comme sur la page Suivi.
-    $('#historiqueOverlay').addEventListener('keydown', (e) => {
-      const delta = { ArrowLeft: 1, ArrowRight: -1 }[e.key];
-      if (!delta || e.target.closest('input, textarea, select')) return;
-      const target = histIndex + delta;
-      if (target < 0 || target >= state.depensesHistorique.length) return;
-      e.preventDefault();
-      step(delta);
-    });
-    $('#historiqueExportPdf')?.addEventListener('click', () => window.print());
-    // Mobile : reprend sa position d'origine, à côté du titre. Tablette/bureau :
-    // reste dans la tuile « Dépenses de ce mois », en haut à droite.
-    bindResponsiveTrigger('#btnHistorique', '#depenses .card__head', '#depMoisTile');
+  /** Bouton Suivi de la tuile Dépenses : sur mobile, à côté du titre ; à
+      partir de la tablette, en haut à droite de la tuile. */
+  function bindSuiviLink() {
+    bindResponsiveTrigger('#btnSuivi', '#depenses .card__head', '#depMoisTile');
   }
 
   /* ==========================================================================
@@ -2645,16 +2590,12 @@
     $('#kpiRevenus').textContent = eur2.format(rev);
     $('#kpiRevenusSub').textContent = `${eur2.format(annualRevenus())} / an`;
     setSigned($('#kpiSolde'), rev - m);
-    $('#kpiSoldeSub').textContent = `${eur2.format(annualRevenus() - annual(m))} / an`;
     $('#kpiMensuel').textContent = eur2.format(m);
     $('#kpiNbLignes').textContent = `${state.charges.length} poste${state.charges.length > 1 ? 's' : ''}`;
 
-    const eco = computeSavings();
-    $('#kpiEco').textContent = eur2.format(eco.monthly);
-    // Espace insécable sans comparaison : la tuile garde la hauteur de ses voisines.
-    $('#kpiEcoSub').textContent = m > 0 && eco.monthly > 0
-      ? `${eur2.format(eco.annual)} / an`
-      : ' ';
+    // Ce qui sort réellement ce mois-ci : charges + dépenses du mois en cours.
+    const dep = state.depenses.reduce((sum, d) => sum + d.montant, 0);
+    $('#kpiSorties').textContent = eur2.format(m + dep);
   }
 
   /* ==========================================================================
@@ -2680,7 +2621,7 @@
     renderLineForms();
     bindLines();
     bindDepenses();
-    bindHistorique();
+    bindSuiviLink();
     bindHabitudeSynth();
     bindCashback();
     bindRoundUp();

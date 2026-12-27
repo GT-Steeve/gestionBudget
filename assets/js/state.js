@@ -19,7 +19,7 @@
       (exclues des calculs « par an », × 12) ni d'un mois à l'autre dans Suivi. */
   const REV_PONCTUELLES = ['Économie', 'Réserve'];
   const isPonctuel = (r) => REV_PONCTUELLES.includes(r?.categorie);
-  const DEP_CATEGORIES = ['Course', 'Alimentaire', 'Transport', 'Shopping', 'Divertissement', 'Sortie', 'Détente', 'Équipement', 'Entretien ménager', 'Cadeau', 'Famille / Proche', 'Santé', 'Amende', 'Imprévu', 'Restaurant', 'Épargne', 'Placement', 'Autre'];
+  const DEP_CATEGORIES = ['Course', 'Alimentaire', 'Transport', 'Shopping', 'Divertissement', 'Sortie', 'Détente', 'Équipement', 'Entretien ménager', 'Cadeau', 'Famille / Proche', 'Santé', 'Amende', 'Imprévu', 'Restaurant', 'Fast-food', 'Repas travail', 'Beauté', 'Épargne', 'Placement', 'Autre'];
   const DEFAULT_RATES = [2, 10]; // rendements annuels proposés par défaut, en % (modifiables)
   const MAX_RATE = 100;          // plafond des rendements saisis, en %
   const ROUND_UP_OPTIONS = [1, 2, 3, 5, 10]; // multiples disponibles pour le RoundUp, en €
@@ -80,7 +80,7 @@
         archive(1, [
           depense(1, 3, 'Alimentaire', 'Marché', 23.6),
           depense(1, 5, 'Transport', 'Essence', 60),
-          depense(1, 8, 'Restaurant', 'Fast-food', 14.9),
+          depense(1, 8, 'Fast-food', 'Burger', 14.9),
           depense(1, 11, 'Famille / Proche', 'Sortie en famille', 45),
           depense(1, 14, 'Équipement', 'Bouilloire', 29.99),
           depense(1, 19, 'Sortie', 'Bowling', 18),

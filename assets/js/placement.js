@@ -88,14 +88,16 @@
 
   function navBar() {
     const n = PL().items.length;
-    const back = (to) => `<button type="button" class="btn btn--ghost pf-navbar__back" data-go="${to}" aria-label="Retour">‹<span class="pf-navbar__txt"> Retour</span></button>`;
-    const left = { plan: '', supports: back('plan'), montants: back('supports') }[ui.view];
+    const back = (to) => `<button type="button" class="btn btn--ghost pf-navbar__back" data-go="${to}">Précédent</button>`;
+    // Répartition : « + Ajouter un produit » à la place de Précédent (même étape visée).
+    const left = { plan: '', supports: back('plan'), montants: '<button type="button" class="btn btn--ghost" data-go="supports">+ Ajouter un produit</button>' }[ui.view];
     const right = {
       plan: '<button type="button" class="btn" data-go="supports">Suivant ›</button>',
       supports: `<span class="pf-navbar__count">${plural(n, 'produit')} choisi${n > 1 ? 's' : ''}</span><button type="button" class="btn" data-go="montants">Suivant ›</button>`,
       montants: '<button type="button" class="btn" id="pfValid" data-act="valid" disabled>En attente de placement</button>'
     }[ui.view];
-    return `<nav class="pf-navbar" aria-label="Navigation entre les étapes"><div>${left}</div><div class="pf-navbar__r">${right}</div></nav>`;
+    // Répartition : sur mobile, les deux boutons l'un au-dessus de l'autre (CSS).
+    return `<nav class="pf-navbar${ui.view === 'montants' ? ' pf-navbar--stack' : ''}" aria-label="Navigation entre les étapes"><div>${left}</div><div class="pf-navbar__r">${right}</div></nav>`;
   }
 
   function totals() {
@@ -199,6 +201,7 @@
           ${field('years', 'Durée (années)', ' max="50" step="1" inputmode="numeric"')}
           ${field('rate', 'Rendement annuel (%)', ` max="${MAX_RATE}"`)}
         </div>
+        <p class="pf-rate-hint" id="pfRateHint" aria-live="polite"></p>
       </form>
       <div class="pf-plan__out">
         <div class="pf-res" id="pfRes"></div>
@@ -218,6 +221,17 @@
     }
   }
 
+  /** Avis sur le rendement choisi : [titre, explication, niveau]. Repères
+      généraux, pas un conseil financier. */
+  function rateHint(rate) {
+    const r = Number(rate) || 0;
+    if (r <= 0) return ['Sans rendement.', 'L\'argent s\'additionne sans grossir : c\'est le cas d\'un compte courant.', 'neutral'];
+    if (r <= 3) return ['Prudent.', 'Proche d\'un livret ou d\'un fonds euros : peu de risque, mais l\'inflation (environ 2 % par an) en reprend une partie.', 'safe'];
+    if (r <= 5) return ['Modéré.', 'Typique d\'un portefeuille mixte (obligations et actions) : quelques baisses passagères sont possibles.', 'mid'];
+    if (r <= 8) return ['Dynamique.', 'Proche de la moyenne passée des actions mondiales sur longue durée, avec de fortes baisses certaines années : à envisager sur 8 ans ou plus.', 'high'];
+    return ['Très optimiste.', 'Rarement tenu sur la durée et lié à un risque élevé de perte : simulez aussi avec un taux plus bas.', 'risk'];
+  }
+
   function planOut() {
     const p = plan();
     const sim = Calc.simulatePlan(p);
@@ -230,6 +244,9 @@
     $('#pfRes').innerHTML = tile(`Versés en ${plural(p.years, 'an')}`, eur0.format(end.paid), false)
       + tile('Valeur estimée du compte', `≈ ${eur0.format(Math.round(end.v / 100) * 100)}`, true)
       + tile('Intérêts composés', eur0.format(end.v - end.paid), false, `×${ratio} la mise`);
+    const hint = rateHint(p.rate);
+    $('#pfRateHint').innerHTML = `<b>${hint[0]}</b> ${esc(hint[1])}`;
+    $('#pfRateHint').dataset.level = hint[2];
     $('#pfPlanNote').textContent = `Calcul personnel · ${pct(p.rate)} par an constant, capitalisé chaque mois · hypothèse, pas promesse.`;
     drawChart();
   }
@@ -344,12 +361,20 @@
 
   /* ---------- Étape 3 · Répartition ---------- */
 
+  const EYE = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="8" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+
+
   function vMontants() {
     const it = PL().items;
     const rows = it.map((i, k) => {
       const s = byId(i.id) || { name: 'Produit supprimé', ticker: '' };
       const amt = (key, label) => `<td class="num" data-label="${label}"><span class="pf-amt"><input aria-label="${label}, ${esc(s.name)}" type="number" min="0" step="any" inputmode="decimal" data-i="${k}" data-k="${key}" value="${i[key]}"><span aria-hidden="true">€</span></span></td>`;
-      return `<tr><td><span class="pf-nm">${logo(s)}<span><b>${esc(s.name)}</b><small>${esc(s.ticker || s.isin)}</small></span></span></td>
+      // Œil juste après le nom : rouvre la fiche du produit, pour se rappeler
+      // pourquoi on l'a choisi.
+      const voir = byId(i.id)
+        ? `<button type="button" class="pf-nm__eye" data-open="${esc(i.id)}" title="Voir le produit" aria-label="Voir le produit ${esc(s.name)}">${EYE}</button>`
+        : '';
+      return `<tr><td><span class="pf-nm">${logo(s)}<span><b>${esc(s.name)}${voir}</b><small>${esc(s.ticker || s.isin)}</small></span></span></td>
         ${amt('init', 'Au départ')}${amt('monthly', 'Par mois')}
         <td class="num"><button type="button" class="btn btn--sm btn--ghost btn--ghost-danger" data-rm="${k}" aria-label="Retirer ${esc(s.name)}">Retirer</button></td></tr>`;
     }).join('') || '<tr><td colspan="4" class="empty">Aucun produit choisi. Ajoutez-en depuis l\'étape Produits.</td></tr>';
@@ -362,7 +387,7 @@
       <caption class="sr-only">Montants affectés à chaque produit</caption>
       <thead><tr><th scope="col">Produits choisis</th><th scope="col" class="num">Au départ</th><th scope="col" class="num">Par mois</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
       <tbody>${rows}</tbody></table></div>
-    <div class="pf-below"><button type="button" class="btn btn--sm btn--ghost" data-go="supports">+ Ajouter un produit</button>${undo}</div>`;
+    ${undo ? `<div class="pf-below">${undo}</div>` : ''}`;
     counters();
     $('#pfView tbody').addEventListener('input', (e) => {
       const t = e.target;
@@ -540,7 +565,7 @@
       if (!PL().items.some((i) => i.id === d.add)) PL().items.push({ id: d.add, init: 0, monthly: 0 });
       save();
       closePf();
-      toast('Produit ajouté. Indiquez le montant à lui affecter.');
+      toast('Produit ajouté.');
       render();
     } else if (d.unpick) {
       // Retrait depuis la fiche : comme « Retirer » de l'étape Répartition,

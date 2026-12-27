@@ -23,7 +23,7 @@
 'use strict';
 
 (() => {
-  const { $, h, eur2, capitalize, openModal, confirmDialog, itemDetails } = UI;
+  const { $, h, eur2, capitalize, monthLabel, openModal, confirmDialog, itemDetails, bindInfoModal } = UI;
   const STORAGE_KEY = Budgets.dataKey();
   // Types décochés (et non cochés) : un type ajouté plus tard au filtre s'affiche par défaut.
   const FILTER_KEY = 'gestion-budget-suivi-masques';
@@ -430,5 +430,75 @@
     render();
   }));
 
+  /* ---------- Historique des dépenses (mois archivés) ---------- */
+
+  /** Pop-up Historique : un mois archivé à la fois. state.depensesHistorique
+      va du plus récent au plus ancien ; histIndex est le mois affiché (0 = le
+      plus récent, ouvert en premier). La flèche gauche recule d'un mois
+      archivé, la droite avance ; une flèche sans mois de ce côté est masquée. */
+  let histIndex = 0;
+  function renderHistorique() {
+    const box = $('#historiqueList');
+    const months = state.depensesHistorique;
+    $('#historiqueNav').hidden = !months.length;
+    if (!months.length) {
+      box.replaceChildren(h('p', { class: 'note' }, 'Aucun mois précédent enregistré pour le moment.'));
+      return;
+    }
+    histIndex = Math.min(Math.max(histIndex, 0), months.length - 1);
+    const m = months[histIndex];
+    $('#historiqueMois').textContent = capitalize(monthLabel(m.mois));
+    // visibility (et non hidden) : le titre reste centré entre les deux emplacements.
+    const prev = $('#historiquePrev');
+    const next = $('#historiqueNext');
+    const hasPrev = histIndex < months.length - 1;
+    const hasNext = histIndex > 0;
+    // Flèche masquée sous le focus : on le rend à l'autre flèche (ou au bouton Fermer).
+    if ((!hasPrev && document.activeElement === prev) || (!hasNext && document.activeElement === next)) {
+      (hasPrev ? prev : hasNext ? next : $('#historiqueClose')).focus();
+    }
+    prev.style.visibility = hasPrev ? '' : 'hidden';
+    next.style.visibility = hasNext ? '' : 'hidden';
+    prev.disabled = !hasPrev;
+    next.disabled = !hasNext;
+
+    const items = [...m.items].sort((x, y) => String(x.ajout || '').localeCompare(String(y.ajout || '')));
+    box.replaceChildren(items.length
+      ? h('table', { class: 'table' },
+        h('thead', {}, h('tr', {},
+          h('th', { scope: 'col' }, 'Catégorie'),
+          h('th', { scope: 'col' }, 'Libellé'),
+          h('th', { scope: 'col', class: 'num' }, 'Montant (€)'))),
+        h('tbody', {}, ...items.map((d) => h('tr', {},
+          h('td', {}, d.categorie),
+          h('td', {}, d.nom),
+          h('td', { class: 'num' }, eur2.format(d.montant))))),
+        h('tfoot', {}, h('tr', {},
+          h('th', { scope: 'row', colspan: 2 }, 'Total'),
+          h('td', { class: 'num' }, eur2.format(m.total)))))
+      : h('p', { class: 'note' }, 'Aucune dépense ce mois-là.'));
+  }
+
+  function bindHistorique() {
+    const btn = $('#btnHistorique');
+    if (!btn) return;
+    bindInfoModal('#btnHistorique', '#historiqueOverlay', '#historiqueClose');
+    btn.addEventListener('click', () => { histIndex = 0; renderHistorique(); });
+    const step = (delta) => { histIndex += delta; renderHistorique(); };
+    $('#historiquePrev').addEventListener('click', () => step(1));
+    $('#historiqueNext').addEventListener('click', () => step(-1));
+    // Flèches du clavier, comme dans le calendrier.
+    $('#historiqueOverlay').addEventListener('keydown', (e) => {
+      const delta = { ArrowLeft: 1, ArrowRight: -1 }[e.key];
+      if (!delta || e.target.closest('input, textarea, select')) return;
+      const target = histIndex + delta;
+      if (target < 0 || target >= state.depensesHistorique.length) return;
+      e.preventDefault();
+      step(delta);
+    });
+    $('#historiqueExportPdf')?.addEventListener('click', () => window.print());
+  }
+
+  bindHistorique();
   render();
 })();

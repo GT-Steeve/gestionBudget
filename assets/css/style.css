@@ -395,6 +395,17 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 0;
   text-decoration: none; white-space: nowrap; cursor: pointer;
 }
 .tile__edit:hover { background: var(--wash); }
+/* Suivi : bouton Historique centré sous le calendrier. */
+.suivi-hist { display: flex; justify-content: center; margin-top: 20px; }
+/* Pop-up Historique : hauteur limitée à l'écran, seule la liste défile (titre,
+   flèches et bouton restent visibles) ; la page derrière ne défile plus.
+   Croix de fermeture en haut à droite. */
+html:has(#historiqueOverlay:not([hidden])) { overflow: hidden; }
+.historique { position: relative; display: flex; flex-direction: column; max-height: calc(100dvh / var(--zoom, 1) - 40px); }
+.historique .modal__title { padding: 0 36px; }
+.historique__close { position: absolute; top: 12px; right: 12px; margin: 0; }
+.historique .modal-list { flex: 1 1 auto; min-height: 0; max-height: none; overscroll-behavior: contain; }
+.historique .modal__actions { justify-content: center; margin-top: 0; }
 /* Crayon en haut à droite d'une tuile de la Synthèse : ouvre la page où l'on
    modifie ces chiffres. La tuile sert de repère (position: relative). */
 .kpis .tile { position: relative; }
@@ -408,6 +419,11 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 0;
 .tile__pen:hover, .tile__pen:focus-visible { background: var(--wash); color: var(--accent); }
 /* Place réservée au crayon : le libellé ne passe pas dessous. */
 .kpis .tile:has(.tile__pen) .tile__body { padding-right: 26px; }
+/* Tuile-lien (Synthèse) : toute la tuile est un lien vers sa page, sans icône. */
+.tile--link { color: inherit; text-decoration: none; cursor: pointer; transition: border-color .15s, transform .15s; }
+.tile--link:hover { border-color: var(--accent); }
+.tile--link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tile--link:active { transform: translateY(1px); }
 
 /* ---------- Cards ---------- */
 
@@ -438,6 +454,19 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 0;
 .note { font-size: 13px; color: var(--muted); margin-top: 14px; max-width: 80ch; }
 /* Note sur toute la largeur de la carte, texte justifié (ex. Produits financiers). */
 .note--full { max-width: none; text-align: justify; }
+/* Dépenses : « Sur un an, à ce rythme », coût annuel de chaque habitude. */
+.habit-year:empty { display: none; }
+.habit-year {
+  margin-top: 16px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--surface);
+}
+.habit-year__title { text-align: center; font-weight: 600; font-size: 14px; color: var(--ink); margin: 0 0 10px; }
+.habit-year__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.habit-year__list li, .habit-year__total { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.habit-year__name { color: var(--ink-2); min-width: 0; overflow-wrap: anywhere; }
+.habit-year__amount { color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.habit-year__total { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--border); font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.habit-year__hint { margin: 10px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
 .about-text { font-size: 15px; line-height: 1.6; color: var(--ink-2); margin: 8px auto 0; max-width: 70ch; text-align: justify; }
 /* Phrase mise en valeur (À propos) : dans le paragraphe d'intro (même
    bloc, léger écart), sur sa propre ligne, centrée, en gras, couleur d'accent. */
@@ -913,6 +942,25 @@ input.cell.num { text-align: right; max-width: 130px; margin-left: auto; display
 .pf-nm { display: flex; align-items: center; gap: 10px; }
 .pf-nm b { display: block; font-size: 15px; }
 .pf-nm small { display: block; font-size: 12px; color: var(--muted); }
+/* Répartition : œil juste après le nom du produit, ouvre sa fiche. */
+.pf-nm__eye {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; margin: -6px 0 -6px 4px; padding: 0;
+  vertical-align: middle; color: var(--muted); background: none; border: 0; border-radius: 8px; cursor: pointer;
+}
+.pf-nm__eye:hover { color: var(--accent); background: var(--wash); }
+.pf-nm__eye:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+/* Retirer : même hauteur que les champs Au départ / Par mois. */
+.pf-tbl [data-rm] { height: 40px; }
+/* Étape Objectif : avis sur le rendement saisi, bordure colorée selon le niveau. */
+.pf-rate-hint {
+  margin: 0; padding: 8px 12px; font-size: 13px; line-height: 1.45; color: var(--ink-2);
+  border-left: 3px solid var(--border); background: var(--wash); border-radius: 0 8px 8px 0;
+}
+.pf-rate-hint b { color: var(--ink); }
+.pf-rate-hint[data-level="safe"] { border-left-color: var(--good); }
+.pf-rate-hint[data-level="mid"] { border-left-color: var(--accent); }
+.pf-rate-hint[data-level="high"] { border-left-color: var(--coin, var(--accent)); }
+.pf-rate-hint[data-level="risk"] { border-left-color: var(--bad); }
 .pf-logo { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border-radius: 6px; font-size: 10px; font-weight: 600; color: #fff; }
 .pf-amt { position: relative; display: inline-block; width: 140px; }
 .pf-amt input { width: 100%; padding-right: 28px; text-align: right; -moz-appearance: textfield; appearance: textfield; }
@@ -951,11 +999,10 @@ input.cell.num { text-align: right; max-width: 130px; margin-left: auto; display
 .pf-leg li.is-grey { color: var(--muted); }
 
 .pf-navbar {
-  position: sticky; bottom: 12px; z-index: 5;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-  margin-top: 24px; padding: 12px 14px;
-  background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(10px);
-  border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  /* À sa place, sous l'étape (plus collée en bas de l'écran). */
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px;
+  margin-top: 24px; padding: 0;
+  /* Sans cadre : les boutons se posent directement sous l'étape. */
 }
 .pf-navbar > div { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .pf-navbar__r { margin-left: auto; }
@@ -1022,11 +1069,8 @@ input.cell.num { text-align: right; max-width: 130px; margin-left: auto; display
   .pf-card__top { flex-direction: column-reverse; align-items: flex-start; gap: 6px; }
   .pf-card p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .pf-grid--3 .pf-card p { display: block; -webkit-line-clamp: unset; overflow: visible; }
-  /* Barre du bas : Retour réduit à sa flèche pour tout garder sur une ligne. */
-  .pf-navbar { gap: 8px; padding: 10px; bottom: 8px; }
+  .pf-navbar { gap: 12px; }
   .pf-navbar > .pf-navbar__r { flex-wrap: nowrap; gap: 8px; min-width: 0; }
-  .pf-navbar__back { width: 40px; padding: 0; font-size: 18px; }
-  .pf-navbar__txt { display: none; }
   .pf-navbar__count { font-size: 12px; white-space: nowrap; }
   /* Fiche produit : boutons du pied sur toute la largeur. */
   .pf-mfoot { gap: 8px; }
@@ -1052,6 +1096,10 @@ input.cell.num { text-align: right; max-width: 130px; margin-left: auto; display
   .pf-tbl td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 4px; font-size: 12px; color: var(--ink-2); }
   .pf-navbar { flex-wrap: nowrap; }
   .pf-navbar__r { justify-content: flex-end; }
+  /* Répartition : + Ajouter un produit au-dessus de Valider le placement, pleine largeur. */
+  .pf-navbar--stack { flex-direction: column; align-items: stretch; gap: 12px; }
+  .pf-navbar--stack > div, .pf-navbar--stack .btn { width: 100%; }
+  .pf-navbar--stack .pf-navbar__r { margin-left: 0; }
   .pf-modal__body { padding: 18px; }
 }
 @media print { .pf-steps, .pf-navbar, .pf-toast { display: none; } }
@@ -1424,6 +1472,12 @@ button.choice { display: flex; flex-direction: column; align-items: flex-start; 
   background: rgba(0, 0, 0, 0.45); padding: 20px;
 }
 .modal-overlay[hidden] { display: none; }
+/* Clavier du système ouvert (nav.js) : la pop-up tient dans la partie visible,
+   au-dessus du clavier, et défile si elle est plus haute. Le bouton des
+   retours, inutile pendant la saisie, se cache. */
+.kb-open .modal-overlay { top: var(--kb-top, 0px); bottom: var(--kb, 0px); padding-top: 10px; padding-bottom: 10px; }
+.kb-open .modal-overlay > .modal { max-height: 100%; overflow-y: auto; }
+.kb-open .feedback-fab { display: none; }
 .modal {
   width: 100%; max-width: 380px;
   background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
@@ -2393,10 +2447,10 @@ html:not(.is-loading) .page-loader { opacity: 0; transform: translateY(-8px); }
   .report { display: block; }
   .card { break-inside: avoid; box-shadow: none; }
 
-  /* Pop-up Historique (dépenses) ouvert : n'imprime que son contenu, pas le
+  /* Pop-up Historique (page Suivi) ouvert : n'imprime que son contenu, pas le
      reste de la page derrière (déjà masqué ci-dessus par les règles
-     génériques, sauf la carte Dépenses elle-même qu'on masque ici en plus). */
-  body:has(#historiqueOverlay:not([hidden])) #depenses,
+     génériques, sauf la carte Suivi elle-même qu'on masque ici en plus). */
+  body:has(#historiqueOverlay:not([hidden])) #suivi,
   body:has(#historiqueOverlay:not([hidden])) .back-link {
     display: none !important;
   }
@@ -2408,6 +2462,9 @@ html:not(.is-loading) .page-loader { opacity: 0; transform: translateY(-8px); }
   }
   body:has(#historiqueOverlay:not([hidden])) .modal-list { max-height: none; overflow: visible; }
   body:has(#historiqueOverlay:not([hidden])) .modal__actions { display: none !important; }
+  html:has(#historiqueOverlay:not([hidden])) { overflow: visible; }
+  .historique { max-height: none; display: block; }
+  .historique__close { display: none !important; }
 }
 
 /* ---------- Retours : bugs et améliorations (feedback.js) ---------- */

@@ -6,7 +6,7 @@
        (connect-src 'none') et tout fichier externe ; seuls les fichiers du site
        sont chargés. Vérifié par npm run build (scripts/check-build.mjs). -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <title>Suivi · Gestion budget</title>
   <meta name="description" content="Calendrier de suivi : vos ressources, charges et dépenses jour par jour.">
 
@@ -27,9 +27,9 @@
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/img/favicon.png">
   <link rel="apple-touch-icon" href="../assets/img/favicon.png">
-  <link rel="stylesheet" href="../assets/css/style.css?v=1.01.340">
-  <script src="../assets/js/coin-story.js?v=1.01.340"></script>
-  <script src="../assets/js/loader.js?v=1.01.340"></script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=1.01.359">
+  <script src="../assets/js/coin-story.js?v=1.01.359"></script>
+  <script src="../assets/js/loader.js?v=1.01.359"></script>
 </head>
 <body>
 
@@ -81,6 +81,7 @@
   <section id="suivi" class="card" aria-labelledby="h-suivi">
     <div class="card__head">
       <h2 id="h-suivi">Suivi de votre budget</h2>
+      <a class="btn btn--ghost btn--sm" href="depenses.html">Dépenses</a>
     </div>
     <p class="lead lead--full">Cochez les éléments à afficher sur le calendrier : ressources, charges, dépenses et solde du jour. Touchez un jour pour en voir le détail.</p>
 
@@ -115,6 +116,11 @@
       </div>
       <ol class="cal__grid" id="calGrid" aria-labelledby="calTitle"></ol>
     </div>
+
+    <!-- Sous le calendrier : les mois de dépenses archivés (pop-up). -->
+    <div class="suivi-hist">
+      <button type="button" id="btnHistorique" class="btn btn--ghost btn--sm">Historique</button>
+    </div>
   </section>
 
 </main>
@@ -124,6 +130,31 @@
 </footer>
 
 <!-- Détail d'un jour : la case s'agrandit en pop-up (suivi.js) -->
+<div id="historiqueOverlay" class="modal-overlay" hidden>
+  <div class="modal modal--wide historique" role="dialog" aria-modal="true" aria-labelledby="historiqueTitle">
+    <button type="button" id="historiqueClose" class="icon-btn wizard__close historique__close" aria-label="Fermer l'historique" title="Fermer">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <p id="historiqueTitle" class="modal__title modal__title--center">Historique des mois précédents</p>
+    <!-- Un mois à la fois, comme la page Suivi : flèche gauche = mois archivé
+         précédent, droite = suivant ; une flèche sans mois de ce côté est
+         masquée (suivi.js). -->
+    <div class="cal-nav historique-nav" id="historiqueNav" hidden>
+      <button type="button" id="historiquePrev" class="icon-btn icon-btn--view" aria-label="Mois précédent">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <h3 id="historiqueMois" class="cal-title" aria-live="polite"></h3>
+      <button type="button" id="historiqueNext" class="icon-btn icon-btn--view" aria-label="Mois suivant">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div id="historiqueList" class="modal-list"></div>
+    <div class="modal__actions">
+      <button type="button" id="historiqueExportPdf" class="btn btn--ghost">Exporter en PDF</button>
+    </div>
+  </div>
+</div>
+
 <div id="calZoomOverlay" class="modal-overlay cal-zoom-overlay" hidden>
   <div class="modal cal-zoom" role="dialog" aria-modal="true" aria-labelledby="calDayTitle">
     <div class="wizard__head">
@@ -169,14 +200,14 @@
   </div>
 </div>
 
-<script src="../assets/js/budgets.js?v=1.01.340"></script>
-<script src="../assets/js/ui.js?v=1.01.340"></script>
-<script src="../assets/js/nav.js?v=1.01.340"></script>
-<script src="../assets/js/feedback.js?v=1.01.340"></script>
-<script src="../assets/js/state.js?v=1.01.340"></script>
-<script src="../assets/js/guide.js?v=1.01.340"></script>
-<script src="../assets/js/docx.js?v=1.01.340"></script>
-<script src="../assets/js/report.js?v=1.01.340"></script>
-<script src="../assets/js/suivi.js?v=1.01.340"></script>
+<script src="../assets/js/budgets.js?v=1.01.359"></script>
+<script src="../assets/js/ui.js?v=1.01.359"></script>
+<script src="../assets/js/nav.js?v=1.01.359"></script>
+<script src="../assets/js/feedback.js?v=1.01.359"></script>
+<script src="../assets/js/state.js?v=1.01.359"></script>
+<script src="../assets/js/guide.js?v=1.01.359"></script>
+<script src="../assets/js/docx.js?v=1.01.359"></script>
+<script src="../assets/js/report.js?v=1.01.359"></script>
+<script src="../assets/js/suivi.js?v=1.01.359"></script>
 </body>
 </html>

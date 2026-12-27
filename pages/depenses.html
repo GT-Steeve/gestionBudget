@@ -6,7 +6,7 @@
        (connect-src 'none') et tout fichier externe ; seuls les fichiers du site
        sont chargés. Vérifié par npm run build (scripts/check-build.mjs). -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <title>Dépenses · Gestion budget</title>
   <meta name="description" content="Listez vos achats du mois par catégorie et suivez ce qu'il vous reste à dépenser.">
 
@@ -27,9 +27,9 @@
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/img/favicon.png">
   <link rel="apple-touch-icon" href="../assets/img/favicon.png">
-  <link rel="stylesheet" href="../assets/css/style.css?v=1.01.340">
-  <script src="../assets/js/coin-story.js?v=1.01.340"></script>
-  <script src="../assets/js/loader.js?v=1.01.340"></script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=1.01.359">
+  <script src="../assets/js/coin-story.js?v=1.01.359"></script>
+  <script src="../assets/js/loader.js?v=1.01.359"></script>
 </head>
 <body data-app="true">
 
@@ -95,7 +95,7 @@
       <!-- Sur mobile, le JS replace ce bouton dans .card__head (à côté du
            titre, sa position d'origine). À partir de la tablette, il reste
            ici, en haut à droite de la tuile. -->
-      <button id="btnHistorique" class="tile__edit" type="button">Historique</button>
+      <a id="btnSuivi" class="tile__edit" href="suivi.html">Suivi</a>
     </article>
   </section>
 
@@ -104,11 +104,11 @@
     <div class="card__head">
       <h2 id="h-depenses">Dépenses de <span id="depMoisTitre">ce mois</span></h2>
     </div>
-    <p class="lead lead--full">Suivez vos dépenses du quotidien. La liste est réinitialisée à la fin de chaque mois, sauvegardée dans l'historique.</p>
+    <p class="lead lead--full">Suivez vos dépenses du quotidien. La liste est réinitialisée à la fin de chaque mois, sauvegardée dans l'historique (page Suivi).</p>
 
     <!-- Sur mobile, le bouton reste ici, sous le texte ci-dessus. À partir de
          la tablette, le JS le déplace dans .card__head (à droite du titre, à
-         la place de l'ancien bouton Historique) ; ce conteneur se masque
+         la place de l'ancien bouton Suivi) ; ce conteneur se masque
          alors tout seul (:empty) via le CSS. -->
     <div id="addDepenseMobileSlot" class="add-trigger">
       <button type="button" id="btnOpenDepenseWizard" class="btn">Nouvelle dépense</button>
@@ -176,7 +176,7 @@
             </button>
           </div>
           <div id="depHabitudeBreakdown" class="breakdown"></div>
-          <p id="depHabitudeAn" class="note"></p>
+          <div id="depHabitudeAn" class="habit-year"></div>
         </div>
       </div>
       <div class="actions">
@@ -249,29 +249,6 @@
     <div class="modal__actions modal__actions--split">
       <button type="button" id="confirmCancel" class="btn btn--ghost">Annuler</button>
       <button type="button" id="confirmOk" class="btn btn--danger">Confirmer</button>
-    </div>
-  </div>
-</div>
-
-<div id="historiqueOverlay" class="modal-overlay" hidden>
-  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="historiqueTitle">
-    <p id="historiqueTitle" class="modal__title modal__title--center">Historique des mois précédents</p>
-    <!-- Un mois à la fois, comme la page Suivi : flèche gauche = mois archivé
-         précédent, droite = suivant ; une flèche sans mois de ce côté est
-         masquée (script.js). -->
-    <div class="cal-nav historique-nav" id="historiqueNav" hidden>
-      <button type="button" id="historiquePrev" class="icon-btn icon-btn--view" aria-label="Mois précédent">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <h3 id="historiqueMois" class="cal-title" aria-live="polite"></h3>
-      <button type="button" id="historiqueNext" class="icon-btn icon-btn--view" aria-label="Mois suivant">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-    </div>
-    <div id="historiqueList" class="modal-list"></div>
-    <div class="modal__actions">
-      <button type="button" id="historiqueExportPdf" class="btn btn--ghost">Exporter en PDF</button>
-      <button type="button" id="historiqueClose" class="btn btn--ghost">Fermer</button>
     </div>
   </div>
 </div>
@@ -421,13 +398,13 @@
   </div>
 </div>
 
-<script src="../assets/js/budgets.js?v=1.01.340"></script>
-<script src="../assets/js/ui.js?v=1.01.340"></script>
-<script src="../assets/js/nav.js?v=1.01.340"></script>
-<script src="../assets/js/feedback.js?v=1.01.340"></script>
-<script src="../assets/js/calc.js?v=1.01.340"></script>
-<script src="../assets/js/state.js?v=1.01.340"></script>
-<script src="../assets/js/guide.js?v=1.01.340"></script>
-<script src="../assets/js/script.js?v=1.01.340"></script>
+<script src="../assets/js/budgets.js?v=1.01.359"></script>
+<script src="../assets/js/ui.js?v=1.01.359"></script>
+<script src="../assets/js/nav.js?v=1.01.359"></script>
+<script src="../assets/js/feedback.js?v=1.01.359"></script>
+<script src="../assets/js/calc.js?v=1.01.359"></script>
+<script src="../assets/js/state.js?v=1.01.359"></script>
+<script src="../assets/js/guide.js?v=1.01.359"></script>
+<script src="../assets/js/script.js?v=1.01.359"></script>
 </body>
 </html>

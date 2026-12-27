@@ -457,6 +457,41 @@
     window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
   }
 
+  /* ---------- Clavier du système (mobile) ---------- */
+
+  /** Quand le clavier à l'écran s'ouvre, la zone visible rétrécit : sur
+      Android, le viewport (interactive-widget=resizes-content) suit déjà ;
+      ailleurs (iOS), --kb-top / --kb donnent la partie cachée pour que les
+      pop-ups tiennent au-dessus du clavier. Dans les deux cas, le champ en
+      cours de saisie est ramené au centre de la zone visible. */
+  function initKeyboard() {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const rootEl = document.documentElement;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const hidden = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+      const open = hidden > 80 || (vv.height < window.screen.height * 0.6 && isField(document.activeElement));
+      rootEl.style.setProperty('--kb-top', `${Math.round(vv.offsetTop)}px`);
+      rootEl.style.setProperty('--kb', `${hidden}px`);
+      rootEl.classList.toggle('kb-open', open);
+      if (open) reveal(document.activeElement);
+    };
+    const isField = (el) => !!el?.matches?.('input:not([type="checkbox"]):not([type="radio"]):not([type="button"]), textarea, select, [contenteditable="true"]');
+    const reveal = (el) => {
+      if (!isField(el)) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < vv.offsetTop + 8 || r.bottom > vv.offsetTop + vv.height - 8) el.scrollIntoView({ block: 'center' });
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    vv.addEventListener('resize', schedule);
+    vv.addEventListener('scroll', schedule);
+    // Clavier déjà ouvert, passage à un autre champ : le ramener en vue.
+    document.addEventListener('focusin', (e) => { if (rootEl.classList.contains('kb-open')) setTimeout(() => reveal(e.target), 50); });
+    document.addEventListener('focusout', () => setTimeout(schedule, 50));
+  }
+
   window.Prefs = Prefs;
   window.Flash = Flash;
 
@@ -469,4 +504,5 @@
   initWallet();
   initNavScrollArrows();
   initFlash();
+  initKeyboard();
 })();
