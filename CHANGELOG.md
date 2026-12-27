@@ -1,3 +1,10 @@
+# [1.62.0](https://github.com/GT-Steeve/gestionBudget/compare/v1.61.3...v1.62.0) (2026-12-27)
+
+
+### Features
+
+* **feedback:** bouton rond Envoyer qui exporte les retours en Markdown ([edf4a99](https://github.com/GT-Steeve/gestionBudget/commit/edf4a9965095265f7dd398d888d3f37a1ad98565))
+
 ## [1.61.3](https://github.com/GT-Steeve/gestionBudget/compare/v1.61.2...v1.61.3) (2026-12-24)
 
 
